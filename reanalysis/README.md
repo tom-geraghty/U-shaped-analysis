@@ -13,6 +13,7 @@ From the repository root, with R (tested on 4.3.3) and the packages mgcv, sandwi
     Rscript reanalysis/tests/test_krls.R     # about 30 seconds; needs KRLS 1.7-1 (pinned in the repository README)
     Rscript reanalysis/tests/test_sensitivity.R   # about 30 seconds
     Rscript reanalysis/tests/test_q2.R            # about 1 minute
+    Rscript reanalysis/tests/test_measures.R      # about 10 seconds
 
 ## What is built (1 December 2026)
 
@@ -27,11 +28,11 @@ From the repository root, with R (tested on 4.3.3) and the packages mgcv, sandwi
 | 4.5 | KRLS with its uncertainty: pointwise effects with standard errors and 95% intervals, fitted values with their band, the average effect, and the lowess line (span 0.8). KRLS gives no standard error for each pointwise effect, so we apply the package's own formula (the one it uses for the average) to each point; the tests show it reproduces the package exactly | `R/krls.R` (`krls_uncertainty`) |
 | 4.6 | Sensitivity: 4.2 to 4.4 repeated without covariates; for Study 4 without the two lowest units; for Studies 1 to 3 on unit means. Choices the plan left open, fixed 1 December before any data: the two lowest units by rank (the figure note says below 3; the dots suggest only one is); unit means use units with at least 3 respondents and run only with at least 10 such units, labelled low-information below 30; unit-level fixed effects cannot be estimated on unit means and are dropped with a note; a turning point with fewer than 2 observations on one side is reported as not testable | `R/sensitivity.R` (`sensitivity_q1`) |
 | 5 | Hypothesis 2, the low-accountability, high-safety corner: corner counts by SDs and by thirds (5.1); linear interaction with CR1 errors and the slope of safety across the 10th to 90th percentiles of accountability, with the support at each point (5.2); the binning estimator of Hainmueller, Mummolo and Xu (2019) by thirds of accountability, beside the linear model's slope (5.3); the decision rule, with the wild cluster bootstrap below 50 clusters (5.4); accountability's own association and the safety range over which less accountability goes with higher performance (5.5). Readings fixed before any data: "above the median of safety" uses the whole-sample median; thirds cut at the 1/3 and 2/3 quantiles. The 20-observation threshold uses the thirds corner, with the SD count always reported (decided 1 December, before any data) | `R/q2.R` (`run_q2`) |
+| 6 | The measures: safety score against the mean of its items (reverse-coding as stated); Cronbach's alpha; distribution of each outcome and Study 2's rating categories; group sizes (mean, ANOVA k0, harmonic mean, groups of one); ICC1 and ICC2 by one-way ANOVA; rwg(J) against a uniform null; Study 5's panel (stores by years, respondents by store and year); tenure units. Plus a check, runnable now, of whether each printed ICC1/ICC2 pair fits the printed group size: see `notes/printed-icc-questions-2026-12-01.md` | `R/measures.R` |
 | 4.4 | Size of any fall (fitted peak to highest score) with a cluster bootstrap interval, in points and SDs, read against 0.2 SD (decision 1) | `R/q1.R` |
 
 ## Still to build, before any data are opened
 
-- Section 6: the measures (items, grids, ICCs, rwg).
 - One script per study that runs everything in order and writes a results file, tested end to end on made-up data.
 
 ## A gap in the registered search (found 1 December 2026, before any data)

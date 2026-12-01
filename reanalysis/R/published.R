@@ -81,3 +81,20 @@ krls_controls <- list(
   S3 = list(figure = "Fig 3", controls = c("tenure", "organisation dummies"),    caption = "controlling for employee's tenure and organization fixed effects"),
   S4 = list(figure = "Fig 5", controls = c("tenure", "organisation dummies"),    caption = "controlling for unit tenure and organization fixed effects; dots for all 82 units, solid line omits the two below 3"),
   S5 = list(figure = "Fig 7", controls = "tenure",                               caption = "controlling for store seniority; store-year observations, N = 800"))
+
+# Measure statistics as printed (single-column text of the PDF, checked 1 Dec 2026; line refs to pdftotext output).
+# rwg for Study 1 is printed as a range, "0.38 < Rwg < 0.63". NA = not printed.
+published_measures <- data.frame(
+  study   = c("S1", "S1", "S2", "S2", "S2", "S3", "S3", "S3", "S4", "S4", "S4", "S5", "S5"),
+  measure = c("safety", "inrole", "safety", "service", "inrole", "safety", "accountability", "inrole",
+              "safety", "accountability", "unit_performance", "safety", "accountability"),
+  alpha   = c(.86, .83, .90, NA, NA, .88, .83, .90, .88, .89, .84, .84, .87),
+  icc1    = c(.10, .05, .13, .04, .11, .12, .14, .07, .36, .34, NA, .28, .30),
+  icc2    = c(.51, NA, NA, NA, NA, NA, NA, NA, .77, .52, NA, .89, .87),
+  rwg     = c(NA, NA, NA, NA, NA, NA, NA, NA, .75, .76, NA, .76, .73),
+  scale_points = c(5, 5, 5, 4, 5, 5, 5, 5, 5, 5, 7, 5, 5),
+  stringsAsFactors = FALSE)
+published_rwg_range <- list(S1_safety = c(0.38, 0.63))
+# Group sizes as printed: Study 1, 556 survey responses from 11 companies (474 matched); Study 4, 1,075 respondents in
+# 82 units, "Mean = 12.93, SE = 14.19" (SE as printed; probably the SD); Study 5, 229 stores, store-years.
+published_groups <- list(S1 = c(groups = 11, respondents = 556), S4 = c(groups = 82, respondents = 1075, mean = 12.93, sd = 14.19))
