@@ -5,7 +5,7 @@ reanalysis_dir <- function() {
   d
 }
 load_reanalysis <- function() {
-  for (f in c("published.R", "step0.R", "twolines_cl.R", "q1.R", "simulate.R", "krls.R")) source(file.path(reanalysis_dir(), "R", f), local = globalenv())
+  for (f in c("published.R", "step0.R", "twolines_cl.R", "q1.R", "simulate.R", "krls.R", "sensitivity.R")) source(file.path(reanalysis_dir(), "R", f), local = globalenv())
   load_twolines()
   invisible(TRUE)
 }

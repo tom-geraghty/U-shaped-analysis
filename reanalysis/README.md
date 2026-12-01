@@ -11,6 +11,7 @@ From the repository root, with R (tested on 4.3.3) and the packages mgcv, sandwi
 
     Rscript reanalysis/tests/test_core.R     # about 1 minute
     Rscript reanalysis/tests/test_krls.R     # about 30 seconds; needs KRLS 1.7-1 (pinned in the repository README)
+    Rscript reanalysis/tests/test_sensitivity.R   # about 30 seconds
 
 ## What is built (1 December 2026)
 
@@ -23,18 +24,19 @@ From the repository root, with R (tested on 4.3.3) and the packages mgcv, sandwi
 | 3, step zero | KRLS settings search, as registered: the 2023 default and the ten settings of our existing grid, each scored by the share of published dots matched within two pixels (ties: smaller median distance). Every fit pins 2023 behaviour (width given, exact solution, penalty by leave-one-out, dummies as numeric columns) because KRLS 1.7 changed its defaults | `R/krls.R` (`krls_search`) |
 | 3, step zero (proposed, not registered) | Continuous search over width and penalty, with the best fit confirmed by the package itself. See "A gap in the registered search" below | `R/krls.R` (`krls_search_continuous`) |
 | 4.5 | KRLS with its uncertainty: pointwise effects with standard errors and 95% intervals, fitted values with their band, the average effect, and the lowess line (span 0.8). KRLS gives no standard error for each pointwise effect, so we apply the package's own formula (the one it uses for the average) to each point; the tests show it reproduces the package exactly | `R/krls.R` (`krls_uncertainty`) |
+| 4.6 | Sensitivity: 4.2 to 4.4 repeated without covariates; for Study 4 without the two lowest units; for Studies 1 to 3 on unit means. Choices the plan left open, fixed 1 December before any data: the two lowest units by rank (the figure note says below 3; the dots suggest only one is); unit means use units with at least 3 respondents and run only with at least 10 such units, labelled low-information below 30; unit-level fixed effects cannot be estimated on unit means and are dropped with a note; a turning point with fewer than 2 observations on one side is reported as not testable | `R/sensitivity.R` (`sensitivity_q1`) |
 | 4.4 | Size of any fall (fitted peak to highest score) with a cluster bootstrap interval, in points and SDs, read against 0.2 SD (decision 1) | `R/q1.R` |
 
 ## Still to build, before any data are opened
 
-- 4.6: the sensitivity runs.
 - Section 5 (Hypothesis 2): corner counts, interaction model, binning estimator, low-third slope.
 - Section 6: the measures (items, grids, ICCs, rwg).
 - One script per study that runs everything in order and writes a results file, tested end to end on made-up data.
 
 ## A gap in the registered search (found 1 December 2026, before any data)
 
-The registered search covers eleven settings. On made-up data with nothing changed, a figure drawn at a setting
+The registered text says we search "the software defaults in force in 2023 and a grid around them"; the code's first
+version used eleven settings. On made-up data with nothing changed, a figure drawn at a setting
 between them (width 2.2, or width 2 with penalty 3) is matched at under half its dots by every one of the eleven. The
 penalty chosen by leave-one-out is also numerically fragile: KRLS's own release notes (1.7-1) say its objective is
 nearly flat, so different maths libraries pick different values, and Stata in 2023 may have picked a different penalty
@@ -46,8 +48,8 @@ On made-up data it recovers settings off the grid at 100% of dots, and still can
 outcomes reshuffled, 10% of safety scores moved one step, or 10 rows missing, the best it finds is 37% to 60% of dots;
 a different data set of the same shape reaches 21%. Two free settings cannot fake hundreds of dots.
 
-Both searches will be run and reported. Using the continuous one to decide whether the data match is a change to the
-registered plan, to be added on OSF as a dated amendment before any data are received, if Tom agrees.
+Both searches will be run and reported. The registered text left the grid undefined, so the search is now set out in a
+dated update to the OSF registration (submitted by Tom, 1 December 2026), before any data are received.
 
 The check is sensitive in both directions: a handful of rows corrected or dropped after the figures were drawn would also
 fail it. A poor match is a question for the authors, as the plan says, not a finding.
