@@ -48,8 +48,8 @@ On made-up data it recovers settings off the grid at 100% of dots, and still can
 outcomes reshuffled, 10% of safety scores moved one step, or 10 rows missing, the best it finds is 37% to 60% of dots;
 a different data set of the same shape reaches 21%. Two free settings cannot fake hundreds of dots.
 
-Both searches will be run and reported. The registered text left the grid undefined, so the search is now set out in a
-dated update to the OSF registration (submitted by Tom, 1 December 2026), before any data are received.
+Both searches will be run and reported. The registered text left the grid undefined, so the search is to be set out in a
+dated update to the OSF registration, drafted 1 December 2026 and to be submitted before any data are received.
 
 The check is sensitive in both directions: a handful of rows corrected or dropped after the figures were drawn would also
 fail it. A poor match is a question for the authors, as the plan says, not a finding.
