@@ -1,10 +1,11 @@
 # Question 2 (registered plan, section 5): the low-accountability, high-safety corner. Studies 3, 4 and 5.
 #
 # Readings the registered text leaves open, fixed here on 1 December 2026 before any data were received:
-#   - 5.4's "the corner in 5.1": 5.1 defines two corners, by SDs and by thirds. Which one the 20-observation threshold
-#     uses is an argument, `corner`, NOT YET DECIDED (Tom, 1 Dec 2026). From the published correlations, the SD corner
-#     would hold roughly 2 to 14 observations in each study, so with it Hypothesis 2 would very likely be "not
-#     testable" everywhere; the thirds corner would hold roughly 12 (Study 4) to 50 (Study 3). Both are always reported.
+#   - 5.4's "the corner in 5.1": 5.1 defines two corners, by SDs and by thirds. The 20-observation threshold uses the
+#     thirds corner (top third of safety, bottom third of accountability), matching the thirds the test itself uses
+#     (decided by Tom, 1 Dec 2026, 12:22, before any data; to be added to the OSF update). From the published
+#     correlations the SD corner would hold roughly 2 to 14 observations per study, so it would have made Hypothesis 2
+#     untestable almost everywhere. The SD count is always reported beside the thirds count.
 #   - 5.4's "above the median of safety" uses the whole sample's median.
 #   - Thirds are cut at the 1/3 and 2/3 quantiles; with lumpy scales they can be unequal, and the counts are reported.
 #   - P-values that decide anything use the wild cluster bootstrap below 50 clusters (decision 7), CR1 with t(G - 1)
@@ -79,7 +80,7 @@ binning_estimator <- function(data, y, x = "safety", z = "accountability", covar
 # 5.4 Decision rule. Supported only if, in the low third of accountability and above the whole-sample median of safety,
 # the slope of performance on safety is negative at p < .05, and the SD corner of 5.1 holds at least 20 observations.
 q2_decision <- function(data, y, x = "safety", z = "accountability", covars = character(0), cluster = "cluster",
-                        B = 9999, seed = 1, min_clusters = 50, min_corner = 20, corner = c("sd", "thirds")) {
+                        B = 9999, seed = 1, min_clusters = 50, min_corner = 20, corner = c("thirds", "sd")) {
   corner <- match.arg(corner)
   cc <- corner_counts(data, x, z); n_corner <- if (corner == "sd") cc$sd_corner else cc$thirds_corner
   sub <- data[thirds(data[[z]]) == 1 & data[[x]] > median(data[[x]]), , drop = FALSE]
@@ -119,7 +120,7 @@ accountability_itself <- function(data, y, x = "safety", z = "accountability", c
 
 # Everything in section 5 for one outcome of one study.
 run_q2 <- function(data, study, y, x = "safety", z = "accountability", covars = character(0), cluster = "cluster",
-                   B = 9999, seed = 1, corner = c("sd", "thirds")) {
+                   B = 9999, seed = 1, corner = c("thirds", "sd")) {
   corner <- match.arg(corner)
   list(study = study, outcome = y,
        counts = corner_counts(data, x, z),
