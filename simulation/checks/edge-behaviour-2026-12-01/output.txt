@@ -1,0 +1,6 @@
+           ols_top           krls_top     local_mean_top       overall_mean 
+             4.090              3.905              4.023              3.683 
+         ols_slope     krls_slope_top share_top_negative 
+             0.245             -0.088              0.887 
+runs where the average slope at the top is negative: 0.9166667 
+KRLS top value below the straight line in 0.9666667 of runs
