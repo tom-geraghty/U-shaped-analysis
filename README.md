@@ -6,6 +6,8 @@ Eldor, L., Hodor, M., & Cappelli, P. (2023). The limits of psychological safety:
 
 The exploration considers that the published figures cannot at this time show whether performance actually falls at high psychological safety. This repository holds everything needed to check the two parts of that argument that rest on our own computation: the simulation and the digitised figures. None of it uses the original study data, which are not currently available at the link the paper gives. The raw data would confirm either way.
 
+**Reanalysis plan.** Our plan for reanalysing the original data, if they become available, was preregistered on OSF on 1 December 2026, before we have seen any of the data: https://osf.io/hx9wj/ (doi:10.17605/OSF.IO/HX9WJ). Its first step checks that any data supplied reproduce the published results, including the dot positions saved in `digitisation/`.
+
 ## The simulation (`simulation/`)
 
 **Question.** Eldor et al. read a fall in performance from a smoothed line through the pointwise slopes that kernel regularised least squares (KRLS; Hainmueller & Hazlett, 2014) estimates. If performance in fact rose in a straight line, with no fall at all, how often would that line still end below zero at the highest scores?
