@@ -15,4 +15,15 @@ covariates on later lines were silently dropped from the GAM that sets the Robin
 formula() of a character vector is deprecated, nothing more). Our models carry fixed effects as many dummy columns, so
 this would have changed the breakpoint. Example, R 4.3.3: with tenure and ten company dummies, `format()` returns three
 lines and the GAM keeps only tenure and four dummies. The fix joins the lines first; nothing else changes.
-We intend to report this to the package's author.
+Rechecked 1 Dec 2026 from a fresh script against the unmodified file:
+- Still present in 0.4.1 on CRAN and in the author's development repo (github.com/urisohn/statuser, commit e623f44).
+- The trigger is the length of the formula once x is removed, not a count of covariates: with R's default deparse width
+  it splits above about 65 characters. An ordinary model such as `y ~ x + age + gender + tenure + education + department
+  + team_size + shift` already loses `shift`.
+- The only signal is R's generic deprecation warning ("Using formula(x) is deprecated when x is a character vector of
+  length > 1"), which says nothing about a dropped variable. Current R-devel source behaves the same way.
+- Size: in two simulated datasets the breakpoint moved from 6.21 to 6.27 and from 6.14 to 6.27, and the test's verdict did
+  not change. So it is a correctness bug whose effect depends on the data; we have not shown it changes conclusions.
+- Separately, `twolines()` stops with a contrasts error when a covariate is a factor or character, which is why our code
+  passes fixed effects as numeric dummies (and so makes long formulas).
+Reported to the author by email, 1 Dec 2026.
