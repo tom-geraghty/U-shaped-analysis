@@ -79,7 +79,7 @@ A fresh clone reproduced `fallsize_S4_seed301.csv` byte for byte on 17 Nov 2026.
 
 ## The digitised figures (`digitisation/`)
 
-Readings of the lines and dots in the paper's Figures 1 to 8, taken from the 300 dpi images embedded in the published PDF. The scripts that produced them are in `archive-2026-11-14/code/` (`digitise.py`, `digitise_all.py`, `digitise_bands.py`, `digitise_fig1.py`). They need the paper's PDF, from which the figures are extracted with `pdfimages -png`. The PDF and its images are not included here. `published_falls.py` recomputes the implied falls from the saved readings without the PDF (`published_falls_output.txt`).
+Readings of the lines and dots in the paper's Figures 1 to 8, taken from the 300 dpi images embedded in the published PDF. The scripts that produced them are in `archive-2026-11-14/code/` (`digitise.py`, `digitise_all.py`, `digitise_bands.py`, `digitise_fig1.py`). They need the paper's PDF, from which the figures are extracted with `pdfimages -png`. The PDF and its images are not included here. `published_falls.py` recomputes the implied falls from the saved readings without the PDF (`published_falls_output.txt`). The saved dot positions (about 2,000 across Figures 1, 2, 3, 5 and 7; Figure 5's added on 1 Dec 2026) record each published pointwise effect, so if the original data become available, re-running the paper's method on them should put the dots back in the same places. That is the first check in our reanalysis plan.
 
 ## Archive (`archive-2026-11-14/`)
 
