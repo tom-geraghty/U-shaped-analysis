@@ -73,3 +73,11 @@ printed_match <- function(recomputed, printed) {
   s <- format(printed, scientific = FALSE); d <- if (grepl("\\.", s)) nchar(sub(".*\\.", "", s)) else 0
   abs(recomputed - printed) <= 0.5 * 10^(-d) + 1e-12
 }
+
+# Controls in each KRLS figure, as the captions state them. The settings search takes these as given.
+krls_controls <- list(
+  S1 = list(figure = "Fig 1", controls = "tenure",                               caption = "controlling for employees' tenure"),
+  S2 = list(figure = "Fig 2", controls = "tenure",                               caption = "controlling for nurse tenure in the department"),
+  S3 = list(figure = "Fig 3", controls = c("tenure", "organisation dummies"),    caption = "controlling for employee's tenure and organization fixed effects"),
+  S4 = list(figure = "Fig 5", controls = c("tenure", "organisation dummies"),    caption = "controlling for unit tenure and organization fixed effects; dots for all 82 units, solid line omits the two below 3"),
+  S5 = list(figure = "Fig 7", controls = "tenure",                               caption = "controlling for store seniority; store-year observations, N = 800"))
