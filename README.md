@@ -1,16 +1,16 @@
 # Does performance fall at high psychological safety? Code and outputs
 
-Code, simulation results and digitised figure readings behind a critique of:
+Code, simulation results and digitised figure readings behind an exploration of:
 
 Eldor, L., Hodor, M., & Cappelli, P. (2023). The limits of psychological safety: Nonlinear relationships with performance. *Organizational Behavior and Human Decision Processes*, 177, 104255. https://doi.org/10.1016/j.obhdp.2023.104255
 
-The critique (Geraghty, in preparation) argues that the published figures cannot show whether performance falls at high psychological safety. This repository holds everything needed to check the two parts of that argument that rest on our own computation: the simulation and the digitised figures. None of it uses the original study data, which are not available at the link the paper gives.
+The exploration considers that the published figures cannot at this time show whether performance actually falls at high psychological safety. This repository holds everything needed to check the two parts of that argument that rest on our own computation: the simulation and the digitised figures. None of it uses the original study data, which are not currently available at the link the paper gives. The raw data would confirm either way.
 
 ## The simulation (`simulation/`)
 
 **Question.** Eldor et al. read a fall in performance from a smoothed line through the pointwise slopes that kernel regularised least squares (KRLS; Hainmueller & Hazlett, 2014) estimates. If performance in fact rose in a straight line, with no fall at all, how often would that line still end below zero at the highest scores?
 
-**Method.** Made-up datasets copy Study 1 (N = 474; Table 1 of the paper): safety with mean 3.335 and SD 0.751, rounded to sevenths and clipped to 1 to 5; tenure correlated −.17 with safety; performance generated from a known curve, rescaled to mean 3.695 and SD 0.752, rounded to quarters and clipped to 1 to 5. KRLS is fitted on safety and tenure with the method's original defaults (kernel width equal to the number of covariates, penalty by leave-one-out, exact solution). The statistic is a lowess smooth of the pointwise slopes (span 0.8, Stata's default; the paper does not give its span), read at the highest safety score.
+**Method.** Synthetic datasets copy Study 1 (N = 474; Table 1 of the paper): safety with mean 3.335 and SD 0.751, rounded to sevenths and clipped to 1 to 5; tenure correlated −.17 with safety; performance generated from a known curve, rescaled to mean 3.695 and SD 0.752, rounded to quarters and clipped to 1 to 5. KRLS is fitted on safety and tenure with the method's original defaults (kernel width equal to the number of covariates, penalty by leave-one-out, exact solution). The statistic is a lowess smooth of the pointwise slopes (span 0.8, Stata's default; the paper does not give its span), read at the highest safety score.
 
 **Results** (200 datasets per curve; Wilson 95% intervals):
 
@@ -87,7 +87,7 @@ The earlier code and logs, unchanged: a first simulation in Python, its repetiti
 
 ## How this was produced
 
-The simulation, digitisation and analysis were carried out with an AI model (Claude, Anthropic) and checked by re-running them in separate sessions. They have not yet been independently re-run by a person. Corrections are welcome as issues.
+The simulation, digitisation and analysis were carried out with multiple AI models (Claude, Anthropic; ChatGPT, OpenAI) and checked by re-running them in separate sessions and environments. They have not yet been independently re-run by a person. Corrections are welcome as issues.
 
 ## Licence
 
