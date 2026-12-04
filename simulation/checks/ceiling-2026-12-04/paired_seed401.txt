@@ -1,0 +1,6 @@
+perf10        57.0% vs base  58.0%: changed in 10 runs (4 gained a fall, 6 lost one), McNemar p 0.754
+perf13        59.0% vs base  58.0%: changed in 22 runs (12 gained a fall, 10 lost one), McNemar p 0.832
+safeHigh      50.0% vs base  58.0%: changed in 44 runs (14 gained a fall, 30 lost one), McNemar p 0.023
+safeLow       62.5% vs base  58.0%: changed in 27 runs (18 gained a fall, 9 lost one), McNemar p 0.122
+safeDots      61.5% vs base  58.0%: changed in 19 runs (13 gained a fall, 6 lost one), McNemar p 0.167
+dots+perf13   61.0% vs base  58.0%: changed in 30 runs (18 gained a fall, 12 lost one), McNemar p 0.362
