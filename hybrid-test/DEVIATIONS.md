@@ -17,4 +17,6 @@ Written 5 December 2026, after the run.
    which are under CC BY-NC-SA 4.0, so both are kept out of this repository. The figure is in the
    summary document, with the dataset credited. `run.R` says how to rebuild the scores from Zenodo.
 6. **Scale range.** The plan did not say what the response scale was. Scores run from 2.83 to 6.92,
-   which fits a 1 to 7 scale. We have not confirmed that from the paper.
+   which fits a 1 to 7 scale. We looked for confirmation on 5 December 2026 and found none: the paper
+   (arXiv 2301.12954) does not state the response scale, and the data file carries no answer labels
+   for the three items. So the drafts give the range of the scores and do not name a scale.
