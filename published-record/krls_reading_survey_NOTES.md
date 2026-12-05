@@ -144,3 +144,30 @@ Points to keep straight:
    -0.012); its KRLS average is positive (0.023). The text does not reconcile the two.
 4. Nurgazina et al. follow the how-to's wording closely (limit, growing then declining marginal
    returns).
+
+## Fourth batch (5 Dec 2026, evening): psychology and management citers of Hainmueller and Hazlett 2014
+
+Same method (passage pulled by keyword in Chrome; PDFs read with pdf.js in the page).
+
+| Paper | Uses KRLS? | Turning point or changing effect read from the slope plot? |
+|---|---|---|
+| Mahanta et al. 2024, Green Finance | Yes, robustness check beside OLS | No |
+| Abdi et al. 2025, Environ. Res. Commun. (Somali food production; follows the how-to) | Yes | Yes, a changing effect: Fig. 5 read as diminishing returns as output rises |
+| Kantoglu et al. 2025, Carbon Balance Manage. | Yes | No. No mention of pointwise slopes |
+| Becher, Kappner and Stegmueller 2018 (two records: SSRN and Toulouse) | Yes, Appendix G check on an interaction | No |
+| Diyarbakirlioglu et al. 2026, Sustainable Development | Wavelet KRLS variant | Abstract only seen |
+
+Status of the 21 records other than Eldor et al.: 8 read (7 distinct papers: Lindholm 2024;
+Li 2022; Svitak 2021; Mahanta 2024; Abdi 2025; Kantoglu 2025; Becher et al. 2018 twice),
+1 abstract only, 12 not read (paywalled: Ivanov and Sharman 2018; Xu and Wang 2024; Sahu et al.
+2025; Dogan et al. 2026; Ngo and Phi 2026; Huang and Wang 2026. PDF or thesis not reached:
+Wilckens and Hall 2015; Agcayazi et al. 2024; Taskin et al. 2024; Teapon and Evalia 2025;
+Ruggeri 2019; Chowdhury 2017).
+
+Of the 7 distinct papers read: 5 use KRLS and take no turning point from it (4 as a check or
+alternative beside a linear model); 1 only cites it; 1 (Abdi et al. 2025) reads a changing
+effect from the plot. Among papers read, Eldor et al. is the only one about people or
+organisations at work that reads a turning point from the plot.
+
+Note: a link to Taskin et al. 2024 was a file-download address. The tab did not change, so it may
+have started a download on Tom's computer. Told Tom.
