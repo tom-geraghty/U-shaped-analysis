@@ -32,5 +32,5 @@ measured twice) would be the best fit by far. We found the working paper only, a
 - The OSF set gives employees within workgroups but is small and may have no safety scale.
 - Still to do before a plan: open each record's codebook (not the data) to confirm the scales;
   check the two unchecked licences; search OSF and Zenodo directly, which web search covers poorly.
-- The non-commercial licence on the Zenodo sets needs a decision from Tom: this is research, but
-  Psych Safety is a business.
+- The non-commercial licence on the Zenodo sets: Tom confirmed on 5 December 2026 that this use is fine.
+  It is research, and nothing is being sold. Any reuse must credit the authors and keep the same licence.
