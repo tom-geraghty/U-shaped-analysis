@@ -12,8 +12,9 @@ Written 5 December 2026, after the run.
    (-0.30, 0.38, -0.73, r = .77). It is on a different scale and looks like a model-based factor
    score. It was not used. The plan's rule (the mean of the items) was followed.
 4. **No code test.** The script was run once, as planned, with no trial run and no changes.
-5. **The plan's two plots are not drawn yet.** The points for them are saved, but that file holds
-   the real safety scores, which are under CC BY-NC-SA 4.0, so it is kept out of this repository.
-   `run.R` says how to rebuild the scores from the Zenodo record.
+5. **The plan's two plots.** Drawn after the run (typical = run 95, worst = run 27 of the 200
+   straight-line datasets at 10%). The figure and the points behind it show the real safety scores,
+   which are under CC BY-NC-SA 4.0, so both are kept out of this repository. The figure is in the
+   summary document, with the dataset credited. `run.R` says how to rebuild the scores from Zenodo.
 6. **Scale range.** The plan did not say what the response scale was. Scores run from 2.83 to 6.92,
    which fits a 1 to 7 scale. We have not confirmed that from the paper.
