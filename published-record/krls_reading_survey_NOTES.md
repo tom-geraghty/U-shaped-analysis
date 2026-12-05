@@ -171,3 +171,24 @@ organisations at work that reads a turning point from the plot.
 
 Note: a link to Taskin et al. 2024 was a file-download address. The tab did not change, so it may
 have started a download on Tom's computer. Told Tom.
+
+## Fifth batch (5 Dec 2026, evening)
+
+| Paper | Uses KRLS? | Turning point or changing effect read from the slope plot? |
+|---|---|---|
+| Taskin, Kilic Depren and Ayhan 2024, J. Sustain. Dev. Issues 2(2), 115-128 (PDF supplied by Tom; data 1990 to 2021) | Yes | Yes. Pointwise effects plotted against the outcome (patents); an effect "around 10 up to 28.000 levels" then "beyond this threshold it starts to decrease to zero" |
+| Teapon and Evalia 2025, Jurnal Economia | Yes | Yes. Fig. 6 read as growth rising "to a threshold point" |
+| Chowdhury 2017, thesis, UC San Diego | Cited only (one mention, in the references) | n/a |
+| Ruggeri 2019, thesis, Milan | not read (site blocks the in-page reader) | |
+| Wilckens and Hall 2015; Agcayazi et al. 2024 (both SSRN) | not read (SSRN blocks automated reading) | |
+
+Final status of the 21 records other than Eldor et al.: 11 read (10 distinct papers), 1 abstract
+only, 9 not read (6 paywalled, 3 blocked).
+
+Of the 10 distinct papers read: 5 use KRLS and take no turning point from it (Lindholm 2024;
+Li 2022; Mahanta 2024; Kantoglu 2025; Becher et al. 2018); 2 only cite it (Svitak 2021;
+Chowdhury 2017); 3 read a threshold or changing effect from the slope plot (Abdi 2025;
+Taskin 2024; Teapon 2025), all country-level economic time series. Among papers read, Eldor et
+al. is the only one about people or organisations at work that reads a turning point from the plot.
+
+The earlier possible download was Taskin et al. 2024; Tom confirmed the file.
