@@ -1,7 +1,8 @@
 # Independent check of the accountability calculations: plan for a second reviewer
 
 Written 5 December 2026 by the session that did the original calculation. It is for a reviewer,
-human or AI, who has **not** seen that calculation. Not yet carried out.
+human or AI, who has **not** seen that calculation. Carried out once on 5 December 2026 by a second AI
+reviewer, not blind: see `check/README.md`. A blind check by a person is still wanted.
 
 ## Why
 
