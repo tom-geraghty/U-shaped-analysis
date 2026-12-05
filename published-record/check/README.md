@@ -29,4 +29,12 @@ What it found:
 One point where we did not follow it: it describes Study 4's safety scale as 1 to 7. The paper
 describes the instrument as 1 to 5 and plots scores to 7, so our text says "beyond the plotted range".
 
-The report mentions a script, a transcription file and an output file. They are not here yet.
+The reviewer's package, added unedited on 5 December 2026:
+
+- `REPORT.md`: the report as text (the PDF is the same report, laid out with two figures).
+- `transcribed_slopes.csv`: its transcription of the 24 slopes and standard errors.
+- `derive.py`: its code. Run `python3 derive.py` (needs numpy and scipy).
+- `independent_results.txt`: its saved output.
+
+Two checks we ran on the package itself: `derive.py` reproduces `independent_results.txt` exactly,
+line for line; and every slope and standard error in `transcribed_slopes.csv` appears in `squeeze.py`.
