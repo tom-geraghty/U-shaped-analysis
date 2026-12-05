@@ -1,0 +1,131 @@
+table,model,term,b,se,stars_printed,t,p_normal,p_t_lowdf,verdict
+A1,1,PS,0.225,0.0474,2,4.75,0.0,0.0,consistent
+A1,1,tenure,0.000471,0.00593,0,0.08,0.9367,0.9367,consistent
+A1,1,const,2.943,0.169,2,17.41,0.0,0.0,consistent
+A1,2,PS,-0.824,0.302,2,-2.73,0.0064,0.0066,consistent
+A1,2,PS2,0.166,0.0464,2,3.58,0.0003,0.0004,consistent
+A1,2,tenure,0.00103,0.00586,0,0.18,0.8605,0.8606,consistent
+A1,2,const,4.558,0.482,2,9.46,0.0,0.0,consistent
+A2 service,1,PS,0.0734,0.0614,0,1.2,0.2319,0.2331,consistent
+A2 service,1,tenure,-0.00208,0.00413,0,-0.5,0.6145,0.615,consistent
+A2 service,1,const,2.276,0.274,2,8.31,0.0,0.0,consistent
+A2 service,2,PS,-0.597,0.281,2,-2.12,0.0336,0.0347,consistent
+A2 service,2,PS2,0.0858,0.0349,2,2.46,0.014,0.0147,consistent
+A2 service,2,tenure,-0.00168,0.00408,0,-0.41,0.6805,0.6809,consistent
+A2 service,2,const,3.428,0.551,2,6.22,0.0,0.0,consistent
+A2 in-role,3,PS,0.179,0.0674,2,2.66,0.0079,0.0085,consistent
+A2 in-role,3,tenure,5.02e-05,0.00478,0,0.01,0.9916,0.9916,consistent
+A2 in-role,3,const,2.22,0.298,2,7.45,0.0,0.0,consistent
+A2 in-role,4,PS,-0.212,0.329,0,-0.64,0.5193,0.52,consistent
+A2 in-role,4,PS2,0.0491,0.04,0,1.23,0.2196,0.2209,consistent
+A2 in-role,4,tenure,0.000505,0.00478,0,0.11,0.9159,0.916,consistent
+A2 in-role,4,const,2.913,0.64,2,4.55,0.0,0.0,consistent
+4,1,PS,-0.91,1.135,0,-0.8,0.4227,0.4235,consistent
+4,1,PS2,0.161,0.173,0,0.93,0.352,0.3529,consistent
+4,1,tenure,-0.0221,0.0124,1,-1.78,0.0747,0.0759,consistent
+4,1,const,5.687,1.861,2,3.06,0.0022,0.0025,consistent
+4,2,PS,-0.803,0.915,0,-0.88,0.3802,0.381,consistent
+4,2,PS2,0.129,0.142,0,0.91,0.3636,0.3645,consistent
+4,2,CA,0.244,0.0634,2,3.85,0.0001,0.0002,consistent
+4,2,tenure,-0.0244,0.0123,1,-1.98,0.0473,0.0484,MISMATCH
+4,2,const,4.651,1.565,2,2.97,0.003,0.0032,consistent
+4,3,PS,16.16,5.391,2,3.0,0.0027,0.003,consistent
+4,3,PS2,-2.563,0.841,2,-3.05,0.0023,0.0026,consistent
+4,3,CA,6.199,1.807,2,3.43,0.0006,0.0007,consistent
+4,3,PSxCA,-3.814,1.142,2,-3.34,0.0008,0.001,consistent
+4,3,PS2xCA,0.605,0.178,2,3.4,0.0007,0.0008,consistent
+4,3,tenure,-0.0242,0.0118,2,-2.05,0.0403,0.0413,consistent
+4,3,const,-21.83,8.551,2,-2.55,0.0107,0.0113,consistent
+5 slopes,lowCA,PS low,0.048,0.092,0,0.52,0.6019,0.6023,consistent
+5 slopes,lowCA,PS mean,-0.133,0.101,0,-1.32,0.1879,0.1891,consistent
+5 slopes,lowCA,PS high,-0.314,0.187,1,-1.68,0.0931,0.0944,consistent
+5 slopes,highCA,PS low,-0.036,0.061,0,-0.59,0.5551,0.5556,consistent
+5 slopes,highCA,PS mean,0.155,0.069,2,2.25,0.0247,0.0256,consistent
+5 slopes,highCA,PS high,0.346,0.109,2,3.17,0.0015,0.0017,consistent
+7,1,PS,1.777,0.498,2,3.57,0.0004,0.0007,consistent
+7,1,PS2,-0.133,0.0499,2,-2.67,0.0077,0.0095,consistent
+7,1,tenure,0.0132,0.0118,0,1.12,0.2633,0.2671,consistent
+7,1,const,-0.639,1.282,0,-0.5,0.6182,0.6197,consistent
+7,2,PS,1.78,0.502,2,3.55,0.0004,0.0007,consistent
+7,2,PS2,-0.133,0.0502,2,-2.65,0.0081,0.01,consistent
+7,2,CA,0.0226,0.0889,0,0.25,0.7993,0.8001,consistent
+7,2,tenure,0.0131,0.0119,0,1.1,0.271,0.2747,consistent
+7,2,const,-0.73,1.338,0,-0.55,0.5853,0.5871,consistent
+7,3,PS,13.73,3.232,2,4.25,0.0,0.0001,consistent
+7,3,PS2,-1.143,0.297,2,-3.85,0.0001,0.0003,consistent
+7,3,CA,8.508,2.103,2,4.05,0.0001,0.0001,consistent
+7,3,PSxCA,-2.978,0.784,2,-3.8,0.0001,0.0003,consistent
+7,3,PS2xCA,0.252,0.0712,2,3.54,0.0004,0.0007,consistent
+7,3,tenure,0.00305,0.0108,0,0.28,0.7776,0.7785,consistent
+7,3,const,-34.73,8.604,2,-4.04,0.0001,0.0001,consistent
+8 slopes,lowCA,PS low,1.384,0.189,2,7.32,0.0,0.0,consistent
+8 slopes,lowCA,PS mean,0.714,0.122,2,5.85,0.0,0.0,consistent
+8 slopes,lowCA,PS high,0.045,0.211,0,0.21,0.8311,0.8317,consistent
+8 slopes,highCA,PS low,0.07,0.143,0,0.49,0.6245,0.626,consistent
+8 slopes,highCA,PS mean,0.147,0.089,1,1.65,0.0986,0.1031,borderline
+8 slopes,highCA,PS high,0.224,0.129,1,1.74,0.0825,0.0869,consistent
+10 service,1,PS,-0.639,0.346,1,-1.85,0.0648,0.0653,consistent
+10 service,1,PS2,0.0685,0.0541,0,1.27,0.2055,0.206,consistent
+10 service,1,seniority,0.177,0.0153,2,11.57,0.0,0.0,consistent
+10 service,1,const,8.119,0.622,2,13.05,0.0,0.0,consistent
+10 service,2,PS,-0.632,0.346,1,-1.83,0.0678,0.0683,consistent
+10 service,2,PS2,0.0937,0.0546,1,1.72,0.0861,0.0867,consistent
+10 service,2,CA,-0.241,0.0468,2,-5.15,0.0,0.0,consistent
+10 service,2,seniority,0.156,0.0158,2,9.87,0.0,0.0,consistent
+10 service,2,const,9.185,0.661,2,13.9,0.0,0.0,consistent
+10 service,3,PS,10.39,5.542,1,1.87,0.0608,0.0613,consistent
+10 service,3,PS2,-1.771,0.834,2,-2.12,0.0337,0.0341,consistent
+10 service,3,CA,3.234,2.196,0,1.47,0.1408,0.1414,consistent
+10 service,3,PSxCA,-2.39,1.283,1,-1.86,0.0625,0.063,consistent
+10 service,3,PS2xCA,0.403,0.19,2,2.12,0.0339,0.0344,consistent
+10 service,3,seniority,0.153,0.0156,2,9.81,0.0,0.0,consistent
+10 service,3,const,-6.73,9.341,0,-0.72,0.4712,0.4715,consistent
+10 productivity,4,PS,-13.23,25.19,0,-0.53,0.5994,0.5996,consistent
+10 productivity,4,PS2,1.567,4.027,0,0.39,0.6972,0.6973,consistent
+10 productivity,4,seniority,10.69,1.342,2,7.97,0.0,0.0,consistent
+10 productivity,4,const,400.0,45.36,2,8.82,0.0,0.0,consistent
+10 productivity,5,PS,-13.47,25.26,0,-0.53,0.5939,0.5941,consistent
+10 productivity,5,PS2,0.727,4.04,0,0.18,0.8572,0.8573,consistent
+10 productivity,5,CA,8.033,3.519,2,2.28,0.0224,0.0228,consistent
+10 productivity,5,seniority,11.42,1.457,2,7.84,0.0,0.0,consistent
+10 productivity,5,const,364.4,48.45,2,7.52,0.0,0.0,consistent
+10 productivity,6,PS,703.2,344.4,2,2.04,0.0412,0.0416,consistent
+10 productivity,6,PS2,-116.0,54.54,2,-2.13,0.0334,0.0339,consistent
+10 productivity,6,CA,252.4,133.4,1,1.89,0.0585,0.059,consistent
+10 productivity,6,PSxCA,-159.8,81.25,1,-1.97,0.0492,0.0497,MISMATCH
+10 productivity,6,PS2xCA,25.84,12.58,2,2.05,0.04,0.0404,consistent
+10 productivity,6,seniority,11.24,1.449,2,7.76,0.0,0.0,consistent
+10 productivity,6,const,-720.5,554.9,0,-1.3,0.1941,0.1947,consistent
+11 service slopes,lowCA,PS low,-0.12,0.056,2,-2.14,0.0321,0.0326,consistent
+11 service slopes,lowCA,PS mean,-0.212,0.101,2,-2.1,0.0358,0.0363,consistent
+11 service slopes,lowCA,PS high,-0.305,0.177,1,-1.72,0.0849,0.0854,consistent
+11 service slopes,highCA,PS low,-0.121,0.184,0,-0.66,0.5108,0.5111,consistent
+11 service slopes,highCA,PS mean,0.066,0.091,0,0.73,0.4683,0.4686,consistent
+11 service slopes,highCA,PS high,0.254,0.101,2,2.51,0.0119,0.0122,consistent
+11 productivity slopes,lowCA,PS low,-11.62,4.352,2,-2.67,0.0076,0.0078,consistent
+11 productivity slopes,lowCA,PS mean,-19.553,8.118,2,-2.41,0.016,0.0163,consistent
+11 productivity slopes,lowCA,PS high,-27.486,13.339,2,-2.06,0.0393,0.0398,consistent
+11 productivity slopes,highCA,PS low,-17.002,11.336,0,-1.5,0.1337,0.1342,consistent
+11 productivity slopes,highCA,PS mean,-6.97,5.783,0,-1.21,0.2281,0.2286,consistent
+11 productivity slopes,highCA,PS high,3.06,9.441,0,0.32,0.7458,0.746,consistent
+A3,1,strength,-0.504,0.159,2,-3.17,0.0015,0.0023,consistent
+A3,1,tenure,0.0119,0.0142,0,0.84,0.402,0.4049,consistent
+A3,1,const,5.478,0.226,2,24.24,0.0,0.0,consistent
+A3,2,strength,-0.151,0.177,0,-0.85,0.3936,0.3965,consistent
+A3,2,PS,1.856,0.508,2,3.65,0.0003,0.0005,consistent
+A3,2,PS2,-0.146,0.0523,2,-2.79,0.0052,0.0068,consistent
+A3,2,tenure,0.0163,0.0123,0,1.33,0.1851,0.1894,consistent
+A3,2,const,-0.571,1.286,0,-0.44,0.657,0.6584,consistent
+A3,3,strength,-5.229,1.859,2,-2.81,0.0049,0.0064,consistent
+A3,3,PS,-1.396,1.218,0,-1.15,0.2517,0.2556,consistent
+A3,3,PS2,0.141,0.112,0,1.26,0.2081,0.2122,consistent
+A3,3,PSxS,1.792,0.739,2,2.42,0.0153,0.0179,consistent
+A3,3,PS2xS,-0.149,0.0744,2,-2.0,0.0452,0.0491,consistent
+A3,3,tenure,0.0125,0.0119,0,1.05,0.2935,0.2971,consistent
+A3,3,const,8.391,3.291,2,2.55,0.0108,0.013,consistent
+A4 slopes,lowS,PS low,0.116,0.181,0,0.64,0.5216,0.5237,consistent
+A4 slopes,lowS,PS mean,0.213,0.113,1,1.88,0.0594,0.0636,consistent
+A4 slopes,lowS,PS high,0.31,0.182,1,1.7,0.0885,0.0929,consistent
+A4 slopes,highS,PS low,0.524,0.101,2,5.19,0.0,0.0,consistent
+A4 slopes,highS,PS mean,0.404,0.159,2,2.54,0.0111,0.0133,consistent
+A4 slopes,highS,PS high,0.283,0.27,0,1.05,0.2946,0.2982,consistent
