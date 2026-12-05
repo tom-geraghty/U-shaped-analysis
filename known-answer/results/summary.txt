@@ -1,0 +1,17 @@
+
+KRLS 1.7.1, sigma = 1, exact fit (approx = 'none'), one predictor. Lowess span 0.8 through the pointwise slopes. 200 samples per size.
+false fall = the lowess line through the pointwise slopes is below zero at the highest observed value of the predictor
+
+dataset                                           n  runs      r | FALSE FALL share<0(med) | quadratic  2-lines fall  2-lines U
+1 Galton: parents' height -> child's height      82   200   0.30 |      77.0%         0.23 |      1.5%          1.5%       1.5%
+1 Galton: parents' height -> child's height     301   200   0.32 |      60.0%         0.16 |      0.0%          0.0%       0.0%
+1 Galton: parents' height -> child's height     474   200   0.32 |      48.5%         0.16 |      0.0%          0.0%       0.0%
+1 Galton: parents' height -> child's height     800   200   0.32 |      20.5%         0.16 |      0.0%          0.0%       0.0%
+3 Diamonds: carat -> price                       82   200   0.92 |      38.0%         0.22 |      2.0%          0.0%       0.0%
+3 Diamonds: carat -> price                      301   200   0.92 |      32.0%         0.20 |      0.0%          0.0%       0.0%
+3 Diamonds: carat -> price                      474   200   0.92 |      39.0%         0.22 |      1.0%          0.0%       0.0%
+3 Diamonds: carat -> price                      800   200   0.92 |      38.0%         0.19 |      0.0%          0.0%       0.0%
+4 Cars: speed -> stopping distance               50     1   0.81 |       0.0%         0.00 |      0.0%          0.0%       0.0%
+
+share<0(med): among samples with a false fall, the median share of the predictor's range over which the line is below zero at the top.
+two-lines columns: Simonsohn's own code (vendored). 'fall' = significant negative second line; 'U' = both lines significant with opposite signs.

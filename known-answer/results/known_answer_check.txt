@@ -1,0 +1,5 @@
+CHECK ON THE KNOWN ANSWER (all rows; mean outcome in the top 2.5% of the predictor against the 90th-97.5th band)
+  1 Galton: parents' height -> child's height    rows   934 | r 0.32 | band mean     68.49 (n 70) | top mean     70.11 (n 26) | passes
+  2 NHANES ages 2-20: age -> height              rows  1960 | r 0.93 | band mean    170.51 (n 177) | top mean    169.86 (n 92) | FAILS: dropped
+  3 Diamonds: carat -> price                     rows 53940 | r 0.92 | band mean  11697.90 (n 3993) | top mean  15016.88 (n 1449) | passes
+  4 Cars: speed -> stopping distance             rows    50 | r 0.81 | band mean     54.00 (n 1) | top mean     92.00 (n 5) | passes [band empty because of ties; widened down to the nearest observed value]
