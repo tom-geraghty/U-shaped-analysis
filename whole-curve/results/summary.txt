@@ -1,0 +1,56 @@
+WHOLE-CURVE COMPARISON, STUDY 1, FIGURE 1
+
+Published figure, the eleven features:
+      start  neg_bottom    first_up        peak      peak_x     neg_top 
+    -0.2808      1.0000      2.4555      0.4458      3.8851      1.0000 
+  last_down         end    fall_top fall_bottom      spread 
+     4.7800     -0.1650      0.0184      0.2316      0.1408 
+
+MAIN RESULT (default kernel width, sigma = 2; seeds 401 and 402): 1500 datasets, 500 / 500 / 500 per truth
+  closest 5% (75 datasets):
+    straight line                     70   93.3%  (95% interval 85% to 97%)
+    rises then flat above the mean     0    0.0%  (95% interval 0% to 5%)
+    real fall (peak at 4.75)           5    6.7%  (95% interval 3% to 15%)
+    VERDICT RULE: largest share is 'straight line'. Gaps to the others: 93.3, 86.7 points; two standard errors: 5.8, 11.5 points.
+    FAVOURS 'straight line'
+  closest 1% (15 datasets):
+    straight line                     15  100.0%  (95% interval 80% to 100%)
+    rises then flat above the mean     0    0.0%  (95% interval -0% to 20%)
+    real fall (peak at 4.75)           0    0.0%  (95% interval -0% to 20%)
+  closest 10% (150 datasets):
+    straight line                    121   80.7%  (95% interval 74% to 86%)
+    rises then flat above the mean     7    4.7%  (95% interval 2% to 9%)
+    real fall (peak at 4.75)          22   14.7%  (95% interval 10% to 21%)
+  median distance by truth:  straight line 1.217; rises then flat above the mean 1.512; real fall (peak at 4.75) 1.409 
+
+Each feature on its own: the published value, and the share of simulated datasets below it, by truth
+  start        published  -0.2808 | straight line:   9% below (median -0.110) | rises then fl:   2% below (median 0.010) | real fall (pe:   2% below (median 0.006)
+  peak         published   0.4458 | straight line:  98% below (median 0.255) | rises then fl:  87% below (median 0.327) | real fall (pe:  92% below (median 0.291)
+  peak_x       published   3.8851 | straight line:  96% below (median 3.286) | rises then fl: 100% below (median 2.857) | real fall (pe: 100% below (median 2.857)
+  end          published  -0.1650 | straight line:   9% below (median -0.032) | rises then fl:  43% below (median -0.148) | real fall (pe:  33% below (median -0.119)
+  fall_top     published   0.0184 | straight line:  71% below (median 0.002) | rises then fl:  22% below (median 0.071) | real fall (pe:  36% below (median 0.037)
+  fall_bottom  published   0.2316 | straight line:  98% below (median 0.032) | rises then fl: 100% below (median 0.000) | real fall (pe: 100% below (median 0.000)
+  spread       published   0.1408 | straight line:  86% below (median 0.085) | rises then fl:  76% below (median 0.108) | real fall (pe:  80% below (median 0.097)
+  first_up     published   2.4555 | straight line:  98% below (median 1.881, present in 75%) | rises then fl: 100% below (median 1.492, present in 47%) | real fall (pe: 100% below (median 1.618, present in 48%)
+  last_down    published   4.7800 | straight line:  74% below (median 4.602, present in 59%) | rises then fl:  97% below (median 4.082, present in 90%) | real fall (pe:  93% below (median 4.344, present in 82%)
+  neg_bottom   published        1 | straight line: yes in  75% | rises then fl: yes in  47% | real fall (pe: yes in  48%
+  neg_top      published        1 | straight line: yes in  59% | rises then fl: yes in  90% | real fall (pe: yes in  82%
+
+Mean distance contributed by each feature, by truth (smaller = closer to the published figure)
+                          truth d_start d_peak d_peak_x d_end d_fall_top
+       real fall (peak at 4.75)    1.59   1.50     1.89  0.77       0.69
+ rises then flat above the mean    1.61   1.30     2.00  0.68       1.14
+                  straight line    0.98   1.76     1.15  1.09       0.31
+ d_fall_bottom d_spread d_neg_bottom d_neg_top d_first_up d_last_down
+          4.56     1.06         0.52      0.18       1.73        1.24
+          4.64     0.94         0.53      0.10       1.89        1.93
+          3.84     1.16         0.25      0.41       1.66        0.79
+
+SENSITIVITY (four times the default kernel width, sigma = 8; seed 403): 600 datasets, 200 / 200 / 200 per truth
+  closest 5% (30 datasets):
+    straight line                     18   60.0%  (95% interval 42% to 75%)
+    rises then flat above the mean     4   13.3%  (95% interval 5% to 30%)
+    real fall (peak at 4.75)           8   26.7%  (95% interval 14% to 44%)
+    VERDICT RULE: largest share is 'straight line'. Gaps to the others: 46.7, 33.3 points; two standard errors: 26.2, 31.7 points.
+    FAVOURS 'straight line'
+  median distance by truth:  straight line 2.202; rises then flat above the mean 2.226; real fall (peak at 4.75) 2.163 
