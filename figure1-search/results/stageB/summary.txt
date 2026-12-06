@@ -1,0 +1,63 @@
+WHAT KIND OF DATA PRODUCES THE PUBLISHED FIGURE 1?
+
+Published figure, the eleven features:
+      start  neg_bottom    first_up        peak      peak_x     neg_top 
+    -0.2808      1.0000      2.4555      0.4458      3.8851      1.0000 
+  last_down         end    fall_top fall_bottom      spread 
+     4.7800     -0.1650      0.0184      0.2316      0.1408 
+
+==== kernel width 1: 8 recipes, 400 datasets each ====
+share_farther = share of the recipe's own plots lying farther from its centre than the published plot does. Not ruled out if 5% or more.
+
+G   43 squared-term model, then falls above 4.5       plain       fall:yes  farther  69.0%  NOT RULED OUT | r 0.26 | plot ends below zero  92%, starts below zero  99% | published value above this share of own plots: start  78% peak  76% low-end dip  34% end  59%
+G   44 squared-term model, then falls above 4.5       rating grid fall:yes  farther  63.2%  NOT RULED OUT | r 0.25 | plot ends below zero  94%, starts below zero  99% | published value above this share of own plots: start  72% peak  85% low-end dip  37% end  56%
+E   37 falls to 2.5, then rises                       plain       fall:no   farther  60.2%  NOT RULED OUT | r 0.26 | plot ends below zero  70%, starts below zero 100% | published value above this share of own plots: start  86% peak  92% low-end dip  35% end  23%
+E   38 falls to 2.5, then rises                       rating grid fall:no   farther  52.2%  NOT RULED OUT | r 0.26 | plot ends below zero  70%, starts below zero 100% | published value above this share of own plots: start  87% peak  94% low-end dip  31% end  20%
+D   33 the paper's own squared-term model             plain       fall:no   farther  36.0%  NOT RULED OUT | r 0.26 | plot ends below zero  21%, starts below zero  98% | published value above this share of own plots: start  57% peak  80% low-end dip  49% end   2%
+D   34 the paper's own squared-term model             rating grid fall:no   farther  34.0%  NOT RULED OUT | r 0.25 | plot ends below zero  31%, starts below zero  97% | published value above this share of own plots: start  55% peak  90% low-end dip  57% end   2%
+A    1 straight line                                  plain       fall:no   farther  25.5%  NOT RULED OUT | r 0.26 | plot ends below zero  71%, starts below zero  83% | published value above this share of own plots: start  18% peak  98% low-end dip  94% end  19%
+A    2 straight line                                  rating grid fall:no   farther  19.2%  NOT RULED OUT | r 0.26 | plot ends below zero  71%, starts below zero  80% | published value above this share of own plots: start  19% peak  99% low-end dip  94% end  20%
+
+Not ruled out: 6 of 6 recipes without a fall at the top; 2 of 2 recipes with one.
+
+==== kernel width 2: 8 recipes, 400 datasets each ====
+share_farther = share of the recipe's own plots lying farther from its centre than the published plot does. Not ruled out if 5% or more.
+
+G   43 squared-term model, then falls above 4.5       plain       fall:yes  farther  81.5%  NOT RULED OUT | r 0.26 | plot ends below zero  84%, starts below zero  99% | published value above this share of own plots: start  80% peak  72% low-end dip  36% end  34%
+G   44 squared-term model, then falls above 4.5       rating grid fall:yes  farther  71.2%  NOT RULED OUT | r 0.25 | plot ends below zero  86%, starts below zero  99% | published value above this share of own plots: start  75% peak  81% low-end dip  38% end  32%
+E   37 falls to 2.5, then rises                       plain       fall:no   farther  48.5%  NOT RULED OUT | r 0.26 | plot ends below zero  60%, starts below zero 100% | published value above this share of own plots: start  84% peak  90% low-end dip  41% end  12%
+E   38 falls to 2.5, then rises                       rating grid fall:no   farther  41.2%  NOT RULED OUT | r 0.26 | plot ends below zero  57%, starts below zero 100% | published value above this share of own plots: start  85% peak  93% low-end dip  36% end   9%
+D   33 the paper's own squared-term model             plain       fall:no   farther  37.5%  NOT RULED OUT | r 0.26 | plot ends below zero  10%, starts below zero  96% | published value above this share of own plots: start  60% peak  68% low-end dip  51% end   0%
+D   34 the paper's own squared-term model             rating grid fall:no   farther  27.5%  NOT RULED OUT | r 0.25 | plot ends below zero  18%, starts below zero  96% | published value above this share of own plots: start  55% peak  82% low-end dip  57% end   0%
+A    1 straight line                                  plain       fall:no   farther  16.8%  NOT RULED OUT | r 0.26 | plot ends below zero  60%, starts below zero  73% | published value above this share of own plots: start  10% peak  96% low-end dip  98% end  12%
+A    2 straight line                                  rating grid fall:no   farther  12.2%  NOT RULED OUT | r 0.26 | plot ends below zero  63%, starts below zero  74% | published value above this share of own plots: start  10% peak  99% low-end dip  98% end  11%
+
+Not ruled out: 6 of 6 recipes without a fall at the top; 2 of 2 recipes with one.
+
+==== kernel width 4: 8 recipes, 400 datasets each ====
+share_farther = share of the recipe's own plots lying farther from its centre than the published plot does. Not ruled out if 5% or more.
+
+G   43 squared-term model, then falls above 4.5       plain       fall:yes  farther  36.2%  NOT RULED OUT | r 0.26 | plot ends below zero  52%, starts below zero  99% | published value above this share of own plots: start  78% peak  76% low-end dip  44% end   8%
+G   44 squared-term model, then falls above 4.5       rating grid fall:yes  farther  25.2%  NOT RULED OUT | r 0.25 | plot ends below zero  55%, starts below zero 100% | published value above this share of own plots: start  76% peak  84% low-end dip  48% end   6%
+D   33 the paper's own squared-term model             plain       fall:no   farther  18.0%  NOT RULED OUT | r 0.26 | plot ends below zero   2%, starts below zero  96% | published value above this share of own plots: start  56% peak  64% low-end dip  54% end   0%
+D   34 the paper's own squared-term model             rating grid fall:no   farther  10.0%  NOT RULED OUT | r 0.25 | plot ends below zero   2%, starts below zero  97% | published value above this share of own plots: start  54% peak  82% low-end dip  58% end   0%
+E   38 falls to 2.5, then rises                       rating grid fall:no   farther   8.0%  NOT RULED OUT | r 0.26 | plot ends below zero  33%, starts below zero 100% | published value above this share of own plots: start  72% peak  93% low-end dip  53% end   2%
+E   37 falls to 2.5, then rises                       plain       fall:no   farther   7.5%  NOT RULED OUT | r 0.26 | plot ends below zero  37%, starts below zero 100% | published value above this share of own plots: start  72% peak  91% low-end dip  55% end   3%
+A    2 straight line                                  rating grid fall:no   farther   6.5%  NOT RULED OUT | r 0.26 | plot ends below zero  52%, starts below zero  72% | published value above this share of own plots: start   3% peak  98% low-end dip 100% end   3%
+A    1 straight line                                  plain       fall:no   farther   3.8%  ruled out     | r 0.26 | plot ends below zero  48%, starts below zero  70% | published value above this share of own plots: start   2% peak  96% low-end dip  99% end   2%
+
+Not ruled out: 5 of 6 recipes without a fall at the top; 2 of 2 recipes with one.
+
+==== kernel width 8: 8 recipes, 400 datasets each ====
+share_farther = share of the recipe's own plots lying farther from its centre than the published plot does. Not ruled out if 5% or more.
+
+D   33 the paper's own squared-term model             plain       fall:no   farther   5.8%  NOT RULED OUT | r 0.26 | plot ends below zero   0%, starts below zero  97% | published value above this share of own plots: start  57% peak  60% low-end dip  58% end   0%
+G   43 squared-term model, then falls above 4.5       plain       fall:yes  farther   5.2%  NOT RULED OUT | r 0.26 | plot ends below zero  10%, starts below zero 100% | published value above this share of own plots: start  60% peak  83% low-end dip  59% end   2%
+G   44 squared-term model, then falls above 4.5       rating grid fall:yes  farther   3.2%  ruled out     | r 0.25 | plot ends below zero  10%, starts below zero 100% | published value above this share of own plots: start  53% peak  90% low-end dip  66% end   2%
+D   34 the paper's own squared-term model             rating grid fall:no   farther   2.0%  ruled out     | r 0.25 | plot ends below zero   0%, starts below zero  99% | published value above this share of own plots: start  52% peak  81% low-end dip  68% end   0%
+E   37 falls to 2.5, then rises                       plain       fall:no   farther   2.0%  ruled out     | r 0.26 | plot ends below zero   4%, starts below zero  99% | published value above this share of own plots: start  48% peak  91% low-end dip  71% end   0%
+E   38 falls to 2.5, then rises                       rating grid fall:no   farther   1.8%  ruled out     | r 0.26 | plot ends below zero   4%, starts below zero 100% | published value above this share of own plots: start  48% peak  96% low-end dip  70% end   0%
+A    1 straight line                                  plain       fall:no   farther   0.5%  ruled out     | r 0.26 | plot ends below zero  20%, starts below zero  57% | published value above this share of own plots: start   0% peak  96% low-end dip 100% end   0%
+A    2 straight line                                  rating grid fall:no   farther   0.5%  ruled out     | r 0.26 | plot ends below zero  23%, starts below zero  56% | published value above this share of own plots: start   0% peak  98% low-end dip 100% end   0%
+
+Not ruled out: 1 of 6 recipes without a fall at the top; 1 of 2 recipes with one.

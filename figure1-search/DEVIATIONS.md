@@ -18,3 +18,12 @@ Written 6 December 2026, after Stage A was read.
 5. **Stage B has not been run.**
 6. **Safety grid.** This run puts safety on a 0.05 grid, as the plan says. The whole-curve comparison
    used sevenths. So recipe A here is not identical to the whole-curve straight line.
+
+Added 6 December 2026, after Stage B was read.
+
+7. **Stage B ran as planned**: the six closest recipes from Stage A (ids 43, 37, 44, 33, 38, 34) plus
+   both straight-line recipes (1 and 2), 400 datasets each, kernel widths 1, 2, 4 and 8, seed base 2000.
+   No changes to the code between Stage A and Stage B other than items 3 and 4 above.
+8. **Not compared in Stage B.** The two recipes that add a fall above 4.5 to "falls to 2.5, then rises"
+   (ids 45 and 46) were seventh and eighth in Stage A, so they were not in Stage B. In Stage A they
+   fitted less well than the same shape without the fall (32% and 30%, against 58% and 42%).
