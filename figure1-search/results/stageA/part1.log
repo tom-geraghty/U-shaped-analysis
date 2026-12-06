@@ -1,0 +1,23 @@
+08:20:09 recipe 1 straight line / plain done
+08:22:11 recipe 3 rises, flat above 3.33 / plain done
+08:24:08 recipe 5 rises, flat above 4.00 / plain done
+08:26:05 recipe 7 rises, flat above 4.50 / plain done
+08:28:06 recipe 9 rises, falls above 4.00 at 0.5x the rate / plain done
+08:30:11 recipe 11 rises, falls above 4.00 at 1.0x the rate / plain done
+08:32:40 recipe 13 rises, falls above 4.00 at 2.0x the rate / plain done
+08:34:36 recipe 15 rises, falls above 4.25 at 0.5x the rate / plain done
+08:36:37 recipe 17 rises, falls above 4.25 at 1.0x the rate / plain done
+08:38:42 recipe 19 rises, falls above 4.25 at 2.0x the rate / plain done
+08:40:38 recipe 21 rises, falls above 4.50 at 0.5x the rate / plain done
+08:42:36 recipe 23 rises, falls above 4.50 at 1.0x the rate / plain done
+08:44:31 recipe 25 rises, falls above 4.50 at 2.0x the rate / plain done
+08:46:28 recipe 27 rises, falls above 4.75 at 0.5x the rate / plain done
+08:48:25 recipe 29 rises, falls above 4.75 at 1.0x the rate / plain done
+08:50:20 recipe 31 rises, falls above 4.75 at 2.0x the rate / plain done
+08:52:28 recipe 33 the paper's own squared-term model / plain done
+08:54:25 recipe 35 flat below 2.5, then rises / plain done
+08:56:27 recipe 37 falls to 2.5, then rises / plain done
+08:58:22 recipe 39 S shape centred at 3.0 / plain done
+09:00:15 recipe 41 S shape centred at 3.5 / plain done
+09:02:14 recipe 43 squared-term model, then falls above 4.5 / plain done
+09:04:09 recipe 45 falls to 2.5, rises, then falls above 4.5 / plain done

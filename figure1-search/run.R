@@ -40,7 +40,7 @@ if (a[1] == "sim") {
                                      quad_sq = q[3, 1], quad_p = q[3, 4], quad_inverted_u = as.numeric(q[3, 1] < 0 && q[3, 4] < .05 && pk > min(d$x) && pk < max(d$x)), t(feat(l8$x, l8$y, d$x, pw)))) } }
     write.csv(out, file.path(odir, sprintf("recipe_%02d.csv", k)), row.names = FALSE); cat(format(Sys.time(), "%H:%M:%S"), "recipe", k, rc$name, "/", rc$noise, "done\n") }
 } else if (a[1] == "score") {
-  odir <- a[2]; S <- do.call(rbind, lapply(list.files(odir, "^recipe_.*csv$", full.names = TRUE), read.csv))
+  odir <- a[2]; S <- do.call(rbind, lapply(list.files(odir, "^recipe_.*csv$", full.names = TRUE), read.csv)); S$group <- vapply(recipes, function(r) r$g, "")[S$id]   # read.csv turns the letter F into FALSE
   tg <- read.csv(file.path(here, "..", "whole-curve", "target_fig1.csv")); L <- tg[tg$kind == "line", ]; Dt <- tg[tg$kind == "dot", ]; target <- feat(L$x, L$v, Dt$x, Dt$v)
   num <- c("start", "peak", "peak_x", "end", "fall_top", "fall_bottom", "spread"); bin <- c("neg_bottom", "neg_top"); cross <- c("first_up", "last_down")
   sink(file.path(odir, "summary.txt"), split = TRUE)
@@ -66,4 +66,17 @@ if (a[1] == "sim") {
       group, id, recipe, noise, ifelse(fall, "yes", "no"), 100 * share_farther, ifelse(not_ruled_out, "NOT RULED OUT", "ruled out    "), cor, 100 * plot_fall_top, 100 * plot_neg_bottom, 100 * below_start, 100 * below_peak, 100 * below_fall_bottom, 100 * below_end)))
     cat(sprintf("\nNot ruled out: %d of %d recipes without a fall at the top; %d of %d recipes with one.\n", sum(rows$not_ruled_out & !rows$fall), sum(!rows$fall), sum(rows$not_ruled_out & rows$fall), sum(rows$fall))) }
   sink()
+} else if (a[1] == "tests") {
+  # Added after Stage A was read (see DEVIATIONS.md). For chosen recipes, redraw exactly the same datasets as Stage A and run the proper tests.
+  #   Rscript run.R tests <recipe ids, comma separated> <datasets per recipe> <out.csv> [seed base]
+  v <- file.path(here, "..", "reanalysis", "vendor", "statuser"); for (f in c("message2.R", "validate.R", "twolines.R")) source(file.path(v, f))
+  ids <- as.integer(strsplit(a[2], ",")[[1]]); reps <- as.integer(a[3]); base <- if (length(a) > 4) as.integer(a[5]) else 1000L; out <- NULL
+  for (k in ids) { rc <- recipes[[k]]; set.seed(base + k); D <- lapply(seq_len(reps), function(i) make(rc))
+    for (i in seq_len(reps)) { d <- D[[i]]; tl <- tryCatch(twolines(y ~ x, graph = 0, data = data.frame(x = d$x, y = d$y), quiet = TRUE), error = function(e) NULL)
+      q <- summary(lm(d$y ~ d$x + I(d$x^2)))$coefficients
+      out <- rbind(out, data.frame(id = k, recipe = rc$name, noise = rc$noise, fall = rc$fall, run = i, cor = cor(d$x, d$y),
+        tl_break = if (is.null(tl)) NA else tl$xc, tl_b1 = if (is.null(tl)) NA else tl$b1, tl_p1 = if (is.null(tl)) NA else tl$p1, tl_b2 = if (is.null(tl)) NA else tl$b2, tl_p2 = if (is.null(tl)) NA else tl$p2,
+        quad_sq = q[3, 1], quad_p = q[3, 4])) }
+    cat(format(Sys.time(), "%H:%M:%S"), "recipe", k, "tested\n") }
+  write.csv(out, a[4], row.names = FALSE)
 }

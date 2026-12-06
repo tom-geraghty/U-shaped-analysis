@@ -1,0 +1,20 @@
+# Figure 1 search: departures from PLAN.md and things to know
+
+Written 6 December 2026, after Stage A was read.
+
+1. **A code test was run before Stage A**, on 3 datasets for each of 8 recipes, with seed base 9000
+   (not used in the run). Only whether it ran, and the signal strength each recipe uses (a design
+   value), were looked at.
+2. **Signal strength.** To make every recipe match the published correlation of .2595, each shape is
+   given the strength that produces it. This was in the plan as "scaled to match Table 1". The values
+   are in the `rg` column.
+3. **A labelling slip, fixed.** In the first scoring the group letter F was printed as FALSE. The
+   score code now takes the letter from the recipe list. No number changed.
+4. **The proper tests were added after Stage A was read.** The plan says to run them on recipes that
+   are not ruled out. That turned out to be 36 of 46. They were run on ten: the eight closest recipes
+   and the two straight-line recipes. The `tests` mode was added to `run.R` for this. It redraws
+   exactly the same datasets as Stage A (same seeds; all of a recipe's data are drawn before any fit).
+   The other 26 not-ruled-out recipes have not been tested yet.
+5. **Stage B has not been run.**
+6. **Safety grid.** This run puts safety on a 0.05 grid, as the plan says. The whole-curve comparison
+   used sevenths. So recipe A here is not identical to the whole-curve straight line.
