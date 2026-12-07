@@ -1,4 +1,4 @@
-"""Draws the seven newsletter visuals. Run from the repository root, after make_data.R:
+"""Draws the eight newsletter visuals. Run from the repository root, after make_data.R:
     python3 newsletter-figures/draw.py [output folder]
 The PNGs committed here were drawn on 6 December 2026 with this drawing code plus a house style helper,
 so a fresh run can differ from them in small matters of styling (fonts, tick marks). The data do not differ.
@@ -143,4 +143,34 @@ ax.plot(0.35, 0.05, "o", ms=13, mfc="white", mec=BLUE, mew=1.8); ax.text(0.62, 0
 ax.set_xlim(0, 6.3); ax.set_ylim(-0.25, 4.45); ax.axis("off")
 ax.set_title("A dip or no dip: the paper's chart fits both")
 save(fig, "fig7_both_fit.png")
-print("drawn 7 figures to", OUT, "| dips in first twelve:", ndip, "| people above 4.75:", ntop, "| crossing:", round(cross, 2))
+# ---------- Figure 8: how to read the slope chart (added 7 December 2026)
+# Top: the curve KRLS fits (curve81.csv). Bottom: its steepness, taken directly from that curve (numerical derivative),
+# which is what the paper's kind of chart plots. The paper's charts smooth one slope per person instead, so on these data
+# their line crosses zero a little later (4.84, Figure 4) than the curve's own highest point (4.55).
+xs, ys = cur.safety.values, cur.krls.values
+sl = np.gradient(ys, xs); peak_x = xs[np.argmax(ys)]; steep_x = xs[np.argmax(sl)]
+WB = dict(fc="white", ec="none", pad=1.5); ARW = dict(arrowstyle="-", color=DARK, lw=0.8)
+fig, axs = plt.subplots(2, 1, figsize=(6.4, 7.4), sharex=True, gridspec_kw=dict(height_ratios=[1, 1.2], hspace=0.38))
+a, b = axs
+for v in (steep_x, peak_x):
+    for ax in axs:
+        ax.axvline(v, color=GREY, lw=0.9, ls=(0, (2, 3)), zorder=0)
+a.axhline(raw.performance.mean(), color=DARK, lw=1, ls=":"); a.plot(xs, ys, color=BLUE, lw=3)
+a.text(1.05, raw.performance.mean() + 0.03, "average performance", color=DARK, va="bottom", ha="left")
+a.plot([peak_x], [ys.max()], "o", color=BLUE, ms=7)
+a.annotate("highest point", xy=(peak_x, ys.max()), xytext=(4.62, 4.2), color=DARK, ha="center", va="bottom", bbox=WB, arrowprops=ARW)
+a.annotate("still rising\nhere", xy=(4.15, np.interp(4.15, xs, ys)), xytext=(3.2, 4.07), color=DARK, ha="center", va="center", bbox=WB, arrowprops=ARW)
+a.set_ylabel("Estimated performance"); a.set_ylim(3.3, 4.35)
+a.set_title("1. The curve the method fits (the paper never shows it)")
+b.axhspan(-0.46, 0, color="#eeeeee", zorder=-1); b.axhline(0, color=DARK, lw=1.6); b.plot(xs, sl, color=BLUE, lw=3)
+b.text(1.05, 0.24, "above zero:\nperformance rising", color=DARK, va="center")
+b.text(1.05, -0.33, "below zero:\nperformance falling", color=DARK, va="center")
+b.text(2.4, -0.04, "zero is here, not\nat the bottom edge", color=DARK, ha="left", va="top")
+b.annotate("steepest rise", xy=(steep_x, sl.max()), xytext=(3.4, 0.47), color=DARK, ha="right", va="center", arrowprops=ARW)
+b.annotate("downhill, but above zero:\nstill rising, more slowly", xy=(4.3, np.interp(4.3, xs, sl)), xytext=(5.05, 0.62), color=DARK, ha="right", va="center", bbox=WB, arrowprops=ARW)
+b.annotate("only here does it\nmean a fall", xy=(4.85, np.interp(4.85, xs, sl)), xytext=(4.45, -0.35), color=DARK, ha="right", va="center", arrowprops=ARW)
+b.set_ylim(-0.46, 0.72); b.set_ylabel("Steepness of the curve above"); b.set_xlabel("Psychological safety score (1 to 5)")
+b.set_xticks([1, 2, 3, 4, 5]); b.set_xlim(0.95, 5.05)
+b.set_title("2. What the paper's kind of chart plots: how steep it is")
+save(fig, "fig8_reading_the_slope_chart.png")
+print("drawn 8 figures to", OUT, "| dips in first twelve:", ndip, "| people above 4.75:", ntop, "| crossing:", round(cross, 2), "| curve peak:", peak_x)

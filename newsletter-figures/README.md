@@ -1,6 +1,6 @@
 # Explanatory figures (6 December 2026)
 
-Seven charts that explain how the paper's method works and what our checks found. They are drawn from
+Eight charts that explain how the paper's method works and what our checks found. They are drawn from
 results already in this repository. No new analysis is reported here. The article text is not in this repository.
 
 | File | What it shows | Where the numbers come from |
@@ -12,13 +12,14 @@ results already in this repository. No new analysis is reported here. The articl
 | `fig5_twelve_datasets.png` | The smoothed line for the first twelve synthetic datasets (seeds 1 to 12, none left out) | `twelve_lines.csv` |
 | `fig6_how_often.png` | How often the plot showed a fall at the top, by kind of data | `README.md` (simulation table), `known-answer/results/summary.txt`, `hybrid-test/results/summary.txt` |
 | `fig7_both_fit.png` | How many of 46 kinds of synthetic data could have produced the published Study 1 plot | `figure1-search/results/stageA/summary.txt` |
+| `fig8_reading_the_slope_chart.png` | How to read the paper's kind of chart: the curve KRLS fits (top) and its steepness (bottom), on the Figure 1 data. Added 7 December 2026 | `curve81.csv`; the bottom panel is the numerical derivative of the top curve |
 
 ## To reproduce
 
 From the repository root:
 
     Rscript newsletter-figures/make_data.R      # writes curve81.csv and twelve_lines.csv (25 KRLS fits, about a minute)
-    python3 newsletter-figures/draw.py          # draws the seven PNGs
+    python3 newsletter-figures/draw.py          # draws the eight PNGs
 
 `make_data.R` uses the registered simulation and the same settings as `report-2026-12-04/make_data.R`: KRLS 1.7.1 on
 safety and tenure, kernel width 2, exact fit, penalty by leave-one-out, lowess span 0.8. The dataset in Figures 1, 3
@@ -36,6 +37,8 @@ numbers (7 of 12 dips; 13 people above 4.75; the line crossing zero at 4.84).
   bending clearly.
 - **Figures 1, 3 and 4 show one dataset.** The rate across 200 datasets is in Figure 6 (129 of 200).
 - **The orange lines in Figures 1 and 3** are ordinary straight-line fits to the synthetic data, not the generating line.
+- **Figure 8's bottom line is the exact steepness of its top curve**, so it crosses zero where the curve peaks (4.55). The
+  paper's charts, like Figure 4, smooth one slope per person instead, which on these data crosses zero at 4.84.
 - **Figure 6** reports a share (106 of 200) from runs that used team safety scores from Verwijs and Russo (2023),
   Zenodo, https://doi.org/10.5281/zenodo.10092333, shared under CC BY-NC-SA 4.0. No scores from that dataset are in
   the figure or in this repository.
