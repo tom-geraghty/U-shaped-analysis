@@ -11,3 +11,10 @@ Written 5 December 2026, while the run was in progress and before any result was
    verdict rule was changed.
 3. **File names.** Feature files are named `features_seed401.csv`, `features_seed402.csv` and
    `features_seed403_sigma8.csv`.
+
+Added 17 December 2026, Stata-lowess re-run (`run_stata.R`, `results-stata/`).
+
+4. **Wrong count, caught and re-run.** The first Stata run of seeds 401 and 402 used 500 datasets per truth per seed
+   instead of the original 250, so the second and third truths drew different data from the original. Its summary was
+   seen (straight line 140 of the closest 150). Both seeds were re-run with 250, matching the original data exactly;
+   only the re-run is kept and reported. The verdict was the same in both.

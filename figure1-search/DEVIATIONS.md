@@ -27,3 +27,11 @@ Added 6 December 2026, after Stage B was read.
 8. **Not compared in Stage B.** The two recipes that add a fall above 4.5 to "falls to 2.5, then rises"
    (ids 45 and 46) were seventh and eighth in Stage A, so they were not in Stage B. In Stage A they
    fitted less well than the same shape without the fall (32% and 30%, against 58% and 42%).
+
+Added 17 December 2026, Stata-lowess re-run (`run_stata.R`, `results-stata/`).
+
+9. **A slow first start.** The first launch ran each R process with two maths-library threads on a two-core machine,
+   which made it about twenty times slower. It was stopped after two recipes, and the whole Stage A was restarted from
+   scratch with one thread per process. Nothing was read from the stopped run.
+10. **Ties.** Stata's rule gives tied safety scores slightly different line values; the copy averages them to give one
+    value per score (the plan says so). The tie order does not change the end value (`../simulation/fall-size`).
