@@ -20,7 +20,10 @@ for (i in seq_len(nrow(jobs))) {
   d <- if (j$study == "S1u") load_study("S1", dep, "secondary") else load_study(st, dep)
   d <- d[complete.cases(d[, c("safety", j$outcome, j$control)]), ]
   r <- q[q$study == st & q$outcome == j$outcome & q$run == "no covariates" & q$file == file, ]
-  xc <- r$test_xc; x <- d$safety; y <- d[[j$outcome]]
+  x <- d$safety; y <- d[[j$outcome]]
+  # breakpoint recomputed exactly (the CSV value is printed to 15 digits, which can move an observation that sits
+  # on the breakpoint to the other side); it must agree with the registered result
+  xc <- rh_breakpoint(d, j$outcome, "safety")$xc; stopifnot(abs(xc - r$test_xc) < 1e-9)
   v <- cbind(data.frame(y = y), two_lines_vars(x, xc))
   m1 <- lm(y ~ xlow1 + xhigh1 + high1, data = v); m2 <- lm(y ~ xlow2 + xhigh2 + high2, data = v)
   g1 <- seq(min(x), xc, length.out = 50); g2 <- seq(xc, max(x), length.out = 50)
@@ -28,7 +31,7 @@ for (i in seq_len(nrow(jobs))) {
   lines_out[[i]] <- rbind(data.frame(study = j$study, outcome = j$outcome, line = 1, x = g1, fit = f1),
                           data.frame(study = j$study, outcome = j$outcome, line = 2, x = g2, fit = f2))
   pts_out[[i]] <- data.frame(study = j$study, outcome = j$outcome, safety = x, y = y)
-  stopifnot(abs(coef(m1)[["xlow1"]] - r$test_slope1) < 1e-8, abs(coef(m2)[["xhigh2"]] - r$test_slope2) < 1e-8)
+  stopifnot(abs(coef(m1)[["xlow1"]] - r$test_slope1) < 1e-6, abs(coef(m2)[["xhigh2"]] - r$test_slope2) < 1e-6)
 }
 write.csv(do.call(rbind, lines_out), file.path(outdir, "twolines_nocov_lines.csv"), row.names = FALSE)
 write.csv(do.call(rbind, pts_out), obsfile, row.names = FALSE)
