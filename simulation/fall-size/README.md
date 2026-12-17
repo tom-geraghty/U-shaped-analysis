@@ -12,3 +12,9 @@ derivatives with span 0.8; fall = area below zero of that line beyond its last z
 (bottom). Stand-ins as in `../study1_official_perrun.R`. Study 3's descriptives are not published and are assumed.
 KRLS 1.7-1 warns that the organisation dummies in the Study 3 and 4 stand-ins look categorical; they are passed as numeric
 columns, as in the earlier runs. Not yet re-run by a second reviewer.
+
+Stata-lowess re-run (17 December 2026, at the second reviewer's request). `fallsize_all_stata.R` repeats every run above
+(Study 1 seeds 201 and 202 through the same generator, which `fallsize_study1.R` shares; Studies 2 to 5 seeds 301 and 302;
+100 datasets per truth per seed) and records the falls from Stata's lowess beside R's, from the same fits. It also checks
+the tie order: for each dataset, 20 random orderings of tied safety scores and the sign of Stata's last-rank end under
+each. Summary by `fallsum_stata.R`, output `fallsize_stata_summary.log`. The R columns must match the original files.
