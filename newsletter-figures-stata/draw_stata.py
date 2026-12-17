@@ -50,8 +50,8 @@ fig, axs = plt.subplots(1, 2, figsize=(W, 3.4), sharey=True, gridspec_kw=dict(ws
 for a, (w, lab) in zip(axs, [("typical", "A typical sample"), ("worst", "The worst sample")]):
     dd = g[(g["sample"] == w) & (g.kind == "dot")]; ll = g[(g["sample"] == w) & (g.kind == "line")].sort_values("x")
     a.scatter(dd.x, dd.v, s=8, color=GREY, alpha=0.5, linewidths=0); a.plot(ll.x, ll.v, color=BLUE, lw=2.6); a.axhline(0, color=DARK, lw=1, ls="--")
-    a.set_title(lab, fontsize=12); a.set_xlabel("Parents' average height (inches)")
-axs[0].set_ylabel("Slope: change in child's height\nper inch of parents' height")
+    a.set_title(lab, fontsize=12)
+axs[0].set_ylabel("Slope: change in child's height\nper inch of parents' height"); fig.supxlabel("Parents' average height (inches)", y=-0.04, fontsize=13)
 fig.suptitle("Family heights, 474 children: the chart draws a dip at the top", x=0.125, ha="left", y=1.04, fontsize=13)
 save(fig, "fig_family_heights_stata.png")
 
@@ -81,8 +81,11 @@ ym = pd.read_csv("reanalysis/results/review3/s5_yearly_means.csv"); yrs = 2000 +
 fig, axs = plt.subplots(1, 2, figsize=(W, 3.0), gridspec_kw=dict(wspace=0.35))
 for a, col, lab, fmt in [(axs[0], "safety", "Psychological safety (1 to 5)", "{:.2f}"), (axs[1], "service", "Secret-shopper service (1 to 10)", "{:.2f}")]:
     a.plot(yrs, ym[col], "-o", color=BLUE, lw=2.2, ms=6)
-    for x_, y_ in zip(yrs, ym[col]): a.annotate(fmt.format(y_), (x_, y_), textcoords="offset points", xytext=(0, 8), ha="center", fontsize=10, color=DARK)
-    a.set_xticks(list(yrs)); a.set_title(lab, fontsize=12); a.margins(y=0.25)
+    vals = list(ym[col])
+    for i, (x_, y_) in enumerate(zip(yrs, vals)):
+        low = (i > 0 and y_ < vals[i - 1]) or (i == 0 and y_ < vals[1])   # a point lower than its neighbour gets its label below
+        a.annotate(fmt.format(y_), (x_, y_), textcoords="offset points", xytext=(0, -16 if low else 9), ha="center", fontsize=10, color=DARK)
+    a.set_xticks(list(yrs)); a.set_title(lab, fontsize=12); a.margins(x=0.15, y=0.3)
 fig.suptitle("The shops, year by year: in 2016 safety fell and service rose", x=0.125, ha="left", y=1.06, fontsize=13)
 save(fig, "fig11_shops_by_year.png")
 print("drawn:", ", ".join(FIGS), "| dips in twelve:", ndip)
