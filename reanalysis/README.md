@@ -31,9 +31,38 @@ From the repository root, with R (tested on 4.3.3) and the packages mgcv, sandwi
 | 6 | The measures: safety score against the mean of its items (reverse-coding as stated); Cronbach's alpha; distribution of each outcome and Study 2's rating categories; group sizes (mean, ANOVA k0, harmonic mean, groups of one); ICC1 and ICC2 by one-way ANOVA; rwg(J) against a uniform null; Study 5's panel (stores by years, respondents by store and year); tenure units. Plus a check, runnable now, of whether each printed ICC1/ICC2 pair fits the printed group size: see `notes/printed-icc-questions-2026-12-01.md` | `R/measures.R` |
 | 4.4 | Size of any fall (fitted peak to highest score) with a cluster bootstrap interval, in points and SDs, read against 0.2 SD (decision 1) | `R/q1.R` |
 
-## Still to build, before any data are opened
+## The update of 17 December 2026
 
-- One script per study that runs everything in order and writes a results file, tested end to end on made-up data.
+The authors deposited data files on the original OSF project (p3r2q) late on 16 December 2026. Before any of them was
+opened, including the read-me, we submitted an update to the registration (17 December, 10:16 UTC; approved by
+10:17 UTC). Its sections B, E and F set out choices already built on 1 December (above). Sections A, C and D are new, and
+their code is `R/update_2026_12_17.R`, tested on made-up data only by `tests/test_update_2026_12_17.R` (30 tests):
+
+    Rscript reanalysis/tests/test_update_2026_12_17.R   # about 10 seconds; needs haven, mgcv and KRLS 1.7-1
+
+| Update section | What | Function |
+|---|---|---|
+| A | Which files: the "_paper" file is primary for each study; Study 1's "_updated" file is analysed second and reported beside it; every difference between the two files (rows, variables, types, values by position and as sets of rows); the 2023 macOS placeholder files ignored; an override if the read-me or the authors name another primary file | `deposit_files`, `primary_files`, `compare_files`, `run_primary_then_secondary`, `h1_agreement`, `read_deposit` |
+| C | A penalised spline of the outcome on safety beside the two-lines test: mgcv, thin-plate regression spline, REML, the paper's covariates, a 95% band. It describes the shape; the two-lines test stays primary | `spline_fit` |
+| D | 4.5 at every setting of search (a); the top of each plot read from the raw pointwise effects (mean of the top 2.5% of safety scores) as well as the lowess line; the one-way reading rule for the pointwise intervals at the highest score, which never counts as evidence of a fall; the effect plot with a histogram of safety scores beneath | `krls_every_setting`, `top_reading`, `one_way_reading`, `effect_plot` |
+
+Choices the update's text left open, fixed here before any file was opened:
+
+- **The interval read by the one-way rule** is the pointwise 95% interval at the highest safety score; where several
+  observations share that score, the rule is applied to all of them, and one interval wholly below zero is enough for
+  the "not counted as evidence of a fall" reading.
+- **"The top 2.5%"** is the highest `ceiling(0.025 n)` scores (12 of 474), and always at least one.
+- **Spline basis size** is 10, or one fewer than the number of distinct safety scores if that is smaller.
+
+One discrepancy in our own text: section B of the update says the 2023 default is searched with "ten settings around
+them", then lists nine (widths 1, 2, 4 and 8 with the penalty by leave-one-out; width 2 with five penalties). The code
+runs exactly the settings listed, plus the default: ten in all. The fine search (b) is unaffected.
+
+## Still to build, before the analysis is run
+
+- One script per study that runs everything in order and writes a results file. It needs the authors' variable names,
+  which are mapped to ours (`cluster`, `safety`, `tenure`, `accountability`, one column per outcome) only once the files
+  are opened; the mapping will be committed and recorded before any result is read.
 
 ## A gap in the registered search (found 1 December 2026, before any data)
 
