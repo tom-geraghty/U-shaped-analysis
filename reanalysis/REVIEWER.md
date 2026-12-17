@@ -26,6 +26,7 @@ code for it at 10:22 (6567199).
 | 8 | Follow-ups (exploratory): the paper's moderation models with clustered errors; Study 4 Q2 sensitivity; warnings | `run/followups_2026-12-17.R` | `results/followups/` |
 | 9 | Figures: effect plots with histograms; performance against safety with the two lines | `run/effect_figures_2026-12-17.py`, `run/twolines_data_2026-12-17.R`, `run/twolines_figure_2026-12-17.py` | `results/figures/` |
 | 9b | Which smoother drew the published lines (Stata's lowess, not R's) | `run/lowess_check_2026-12-17.py` | `results/lowess_check/` |
+| 9c | Earlier simulations re-run with Stata's lowess (originals untouched) | `../simulation/STATA-LOWESS-PLAN.md` and the `_stata` copies | `../simulation/results/STATA-LOWESS-RESULTS.md` |
 | 10 | Fresh-clone re-run of everything, compared with the committed results | see `results/rerun/` when present | `results/rerun/` |
 
 Each folder in `results/` has a `NOTES.md` that says how to read its files. Registered analyses and exploratory ones
