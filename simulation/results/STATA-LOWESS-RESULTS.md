@@ -43,3 +43,28 @@ Script `../krls_official_grid_stata.R sigma 150`; log `stata_grid_sigma.log`. Th
 
 Reading. With the paper's smoother, a straight line draws a dip in 87% to 39% of datasets across kernel widths
 (R: 73% to 28%). At the default width the two truths are 79% against 87%.
+
+## Stage 4: real data with known answers (200 samples per size)
+
+Script `known-answer/run_stata.R` (data from HistData 1.1.1, ggplot2 4.0.3 and base R; NHANES not available here and
+dropped in the original run anyway). Results `known-answer/results-stata/`; log `known-answer/results-stata.log`.
+
+Faithfulness. Same samples (same seeds and data). The R-lowess false-fall rates differ from the original run
+(`known-answer/results/summary.txt`) by one or two samples in 200 in most cells (for example Galton at 474: 49.5%
+against 48.5%; diamonds at 82: 37.0% against 38.0%), from the small fit differences noted above, which flip the sign
+of endpoints sitting near zero. The two-lines and quadratic columns are unchanged.
+
+| Data, sample size | R line falls (original run) | Stata line falls |
+|---|---|---|
+| Family heights, 82 | 77.0% | 83.5% |
+| Family heights, 301 | 60.0% | 64.5% |
+| Family heights, 474 | 48.5% | 58.5% |
+| Family heights, 800 | 20.5% | 44.0% |
+| Diamonds, 82 | 38.0% | 67.5% |
+| Diamonds, 301 | 32.0% | 64.5% |
+| Diamonds, 474 | 39.0% | 74.0% |
+| Diamonds, 800 | 38.0% | 82.5% |
+
+Reading. Read the paper's way, with its smoother, the chart shows a false fall in 44% to 83.5% of samples from real
+data where the direction is not in doubt (R: 20.5% to 77%). The two-lines test finds a rise and fall in 3 of the
+1,600 samples, as before.
