@@ -165,7 +165,7 @@ Share of datasets whose line ends below zero, R against Stata, by study (straigh
 S1 62/88/88 against 85/80/85; S2 80/91/90 against 92/87/90; S3 70/96/96 against 79/92/92; S4 43/96/86 against
 60/94/90; S5 93/96/94 against 99/85/96. The size of the fall, where there is one, changes little (for example S1
 straight line median 0.024 against 0.023 outcome points). With Stata's smoother a straight line produces a fall at
-least as large as the published one in 22% to 48% of datasets across the five studies (R: 15% to 34%).
+least as large as the published one in 22% to 48% of datasets across the five studies (R: 15% to 34%). (Those use the published falls rounded to three decimals; at full precision the straight-line range is 22% to 45%, `checks/second-review-2026-12-17/`.)
 
 Tie order. For each of the 3,000 datasets, 20 random orderings of tied safety scores changed Stata's end value by at
 most 4e-11, and never its sign. The end is computed at the highest score, where every tied observation sits in the
@@ -186,3 +186,8 @@ Recomputed here from `stata_perrun_S1_seed101/102.csv` and `stata_matched_perrun
 Stata ends at or below the published -0.165, straight line 21.5%, rises then flat 22.0%, real fall 25.0%; area under
 the ROC curve for telling a real fall from a straight line by the end value, R 0.667, Stata 0.553; likelihood ratio
 of a negative end, R 157/129 = 1.217, Stata 168/167 = 1.006. All match the reviewer's figures.
+
+## The second reviewer's further calculations, re-run (17 December 2026)
+
+Whole-curve sensitivity to the choice of features, and fall-size AUCs: all reproduce exactly. See
+`../checks/second-review-2026-12-17/NOTES.md`.

@@ -1,0 +1,15 @@
+features,straight line,rises then flat,real fall
+all 11 features,71,1,3
+without start,71,1,3
+without peak,70,0,5
+without peak_x,63,6,6
+without end,69,1,5
+without fall_top,71,1,3
+without fall_bottom,73,0,2
+without spread,71,1,3
+without neg_bottom,71,1,3
+without neg_top,71,1,3
+without first_up,70,1,4
+without last_down,62,5,8
+"lower tail out (start, neg_bottom, first_up, fall_bottom)",63,2,10
+"upper tail only (end, neg_top, last_down, fall_top)",59,4,12
