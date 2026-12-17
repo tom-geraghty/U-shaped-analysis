@@ -30,3 +30,19 @@ Stages, in order.
 What is reported. For each stage: the original R figure (reproduced), the Stata figure, and the paired table (both
 negative, Stata only, R only, neither). Then the draft paper and narrative numbers are updated in yellow, with the R
 figures kept as a footnote, and the change recorded in the paper's change list and the report's findings.
+
+## Stage 6 in detail (added 17 December 2026, before running; Tom's go-ahead at 14:15)
+
+Copies `figure1-search/run_stata.R` and `whole-curve/run_stata.R`. The one change: the eleven features of each plot
+are read from Stata's lowess line through the pointwise slopes instead of R's. Where several people share a safety
+score, Stata's rule gives each a slightly different value; the copies average them, so the line has one value per
+score (a judgement: the last-rank value used in stages 1 to 5 is kept beside it as `s_end_lastrank`). R's end value
+and sign are kept as `r_end` and `r_neg_top` to check each copy against the original run. The published target is
+unchanged: it was drawn with Stata's lowess. Scoring code is unchanged.
+
+Order: (a) figure1-search Stage A, all 46 recipes, seeds as the original (1000 + k), 200 datasets, width 2;
+(b) whole-curve, seeds 401 and 402 at width 2 and 403 at width 8, as the original; (c) figure1-search Stage B, chosen
+by the original rule (the six closest recipes in the new Stage A, plus both straight-line recipes), 400 datasets,
+widths 1, 2, 4 and 8, seed base 2000. If the six differ from the original six, that is reported. The proper tests
+(two-lines, squared term) do not use the smoother and are not re-run; any newly not-ruled-out recipe without them is
+listed as untested. Results to `figure1-search/results-stata/` and `whole-curve/results-stata/`.
