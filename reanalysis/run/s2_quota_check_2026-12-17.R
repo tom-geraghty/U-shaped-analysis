@@ -24,7 +24,10 @@ for (y in c("inrole", "service")) {
   rows[[length(rows) + 1]] <- data.frame(outcome = y, n = nrow(d), units = length(um), sd_unit_means = obs_sd, sd_random_median = median(sim),
     share_random_at_or_below = p_low, cor_unit_safety_rating = cor(ms, um))
 }
-U <- do.call(rbind, lapply(units, function(z) { names(z)[4:(ncol(z) - 3)] <- paste0("count_", seq_len(ncol(z) - 6)); z }))
+# Fixed after the first run stopped here (the two outcomes have 5 and 4 categories, so their rows cannot be bound):
+# pad to five count columns.
+U <- do.call(rbind, lapply(units, function(z) { cnt <- as.numeric(z[1, 4:(ncol(z) - 3)]); cnt <- c(cnt, rep(NA, 5 - length(cnt)))
+  data.frame(z[, 1:3], t(setNames(cnt, paste0("count_", 1:5))), z[, (ncol(z) - 2):ncol(z)]) }))
 write.csv(do.call(rbind, rows), file.path(outdir, "s2_quota_summary.csv"), row.names = FALSE)
 write.csv(U, file.path(outdir, "s2_quota_by_unit.csv"), row.names = FALSE)
 print(U, row.names = FALSE); cat("units with 10+ rated nurses whose spread differs from even at p < .05:", sum(U$chisq_p_even < .05), "of", nrow(U), "\ndone\n")
