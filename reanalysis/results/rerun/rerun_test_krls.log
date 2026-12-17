@@ -1,0 +1,12 @@
+PASS pointwise effects reproduce the package's 
+PASS pointwise formula reproduces the package's standard error for the average 
+PASS dummy columns raise no KRLS 1.7 warning (2023 behaviour pinned) 
+PASS 4.5: intervals, fitted band and line returned 
+PASS fast route equals the package 
+PASS registered grid: a setting on the grid is found and matches every dot 
+PASS off-grid setting: the registered grid falls short 
+PASS off-grid setting: the continuous search matches every dot 
+PASS altered data (three outcomes swapped): the continuous search cannot match the dots 
+PASS sample variants: the sample the dots came from is chosen 
+
+ 0 failure(s)

@@ -1,0 +1,14 @@
+PASS Study 1: runs as planned, without covariates, and on unit means 
+PASS Study 1: 11 clusters, so the wild cluster bootstrap decides 
+PASS Study 1 unit means: one row per unit, the unit's own fixed effect dropped and noted 
+PASS unit means: covariates are averaged within the unit 
+PASS unit means: a unit with fewer than 3 respondents is left out 
+PASS unit means: not run, with the reason, when too few units 
+PASS Study 4: the two lowest units are omitted in the third run 
+PASS Study 4: no unit-means run (already unit level) 
+PASS Study 2: 58 clusters, so CR1 with t(G-1) decides 
+PASS 4.3: the paper's turning point is tested where both sides have data 
+PASS 4.3: a turning point beyond the data is reported as not testable, not dropped 
+PASS no-covariates run differs from the planned run 
+
+ 0 failure(s)

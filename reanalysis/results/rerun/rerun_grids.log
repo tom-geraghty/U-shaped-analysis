@@ -1,0 +1,21 @@
+  study variable       n   printed_items share_fits_printed_items
+1 S1    safety         474  7            0.41561181              
+2 S1    performance    474  4            0.15611814              
+3 S2    safety         301  7            1.00000000              
+4 S3    safety         365  7            0.09863014              
+5 S3    accountability 365 NA                    NA              
+6 S3    performance    365  3            0.01095890              
+  share_denominator_le_7 share_no_denominator_le_400 median_denominator
+1 0.41561181             0.0000000                    10               
+2 0.15611814             0.0000000                    13               
+3 1.00000000             0.0000000                     3               
+4 0.19354839             0.4904110                    25               
+5 0.34200743             0.2630137                    14               
+6 0.04313725             0.3013699                   125               
+  max_denominator common_denominators   
+1  20             20 10 5 4 1 2         
+2  13             13 1                  
+3   3             3 1 2                 
+4 400             4 46 5 19 200 7       
+5  58             1 19 7 23 6 5         
+6 375             360 375 75 150 180 250

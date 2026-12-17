@@ -1,0 +1,16 @@
+PASS 5.1: SD corner counted by its definition 
+PASS 5.1: thirds table covers every observation 
+PASS 5.2: slope across accountability is b_safety + b_interaction x accountability 
+PASS 5.2: support reported at each point (observations near it, and their safety range) 
+PASS 5.3: binning recovers a slope of -0.4 in the bottom third and +0.4 above 
+PASS 5.3: the linear model cannot show the switch (its slope stays positive in the bottom third) 
+PASS 5.4: a real fall in the corner, with a large corner, is supported 
+PASS 5.4: an additive truth is not supported 
+PASS 5.4: the thirds corner decides by default (Tom, 1 Dec) 
+PASS 5.4: a corner under 20 is reported as not testable, with its count 
+PASS 5.4: the corner rule is a choice, and both counts are always reported 
+PASS 5.4: with fewer than 50 clusters the wild cluster bootstrap decides 
+PASS 5.5: accountability's association reported alone and with safety 
+PASS 5.5: on an additive truth with accountability helping, no safety range where less accountability is better (interval) 
+
+ 0 failure(s)

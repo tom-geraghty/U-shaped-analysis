@@ -1,0 +1,58 @@
+   study       variable        icc1       icc2        k0
+1     S1         safety  0.11673207  0.8471557 41.938819
+2     S1    performance  0.04913147  0.6842421 41.938819
+3    S1u         safety  0.12282389  0.8390934 37.242623
+4    S1u    performance  0.03752132  0.5921478 37.242623
+5     S2         safety  0.02691364  0.1251653  5.172932
+6     S2         inrole  0.11438407  0.3866797  4.881394
+7     S2        service -0.01813955 -0.1015192  5.172932
+8     S3         safety  0.06242980  0.3957272  9.835008
+9     S3 accountability  0.82053570  0.9782453  9.835008
+10    S3    performance  0.13887279  0.6133141  9.835008
+  study        measure icc1 icc2 implied_k implied_k_min implied_k_max
+1    S1         safety 0.10 0.51  9.367347      8.696008     10.115572
+2    S4         safety 0.36 0.77  5.951691      5.663363      6.258216
+3    S4 accountability 0.34 0.52  2.102941      2.015987      2.194030
+4    S5         safety 0.28 0.89 20.805195     19.306636     22.471861
+5    S5 accountability 0.30 0.87 15.615385     14.600486     16.728814
+  printed_k expected_icc2_at_printed_k
+1  50.54545                  0.8488550
+2  12.93000                  0.8791267
+3  12.93000                  0.8694672
+4        NA                         NA
+5        NA                         NA
+   study       variable groups_with_2plus groups_constant
+1     S1         safety                11               0
+2     S1    performance                11               0
+3     S1         tenure                11               0
+4    S1u         safety                11               0
+5    S1u    performance                11               0
+6    S1u         tenure                11               0
+7     S2         safety                58               0
+8     S2         inrole                58               2
+9     S2        service                58               1
+10    S2         tenure                58               0
+11    S3         safety                36               0
+12    S3 accountability                36               0
+13    S3    performance                36               0
+14    S3         tenure                36               0
+  study        unit groups respondents      mean         sd min median max
+1    S1     cluster     11         474 43.090909 23.3685881  12     40  92
+2   S1u     cluster     11         427 38.818182 25.9376876   9     31  92
+3    S2     cluster     58         301  5.189655  2.2435631   2      5  12
+4    S3     cluster     37         365  9.864865  3.3011964   1     11  14
+5    S4     cluster      4          82 20.500000  9.3273791  11     21  29
+6    S4 unit (rows)     82          82  1.000000  0.0000000   1      1   1
+7    S5     cluster    229         800  3.493450  0.8357164   1      4   4
+         k0 harmonic_mean groups_of_one
+1 41.938819     31.756895             0
+2 37.242623     24.735828             0
+3  5.172932      4.343924             0
+4  9.835008      7.298151             1
+5 19.439024     17.201733             0
+6  1.000000      1.000000            82
+7  3.492577      3.098083            11
+years_contributed
+  1   2   3   4 
+ 11  18  47 153 
+done

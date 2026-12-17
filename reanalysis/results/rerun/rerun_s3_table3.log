@@ -1,0 +1,22 @@
+organisations: 2  units: 37 
+organisation
+  6   7 
+208 157 
+      level             variable   n mean    sd      r1       p1    r2       p2
+  employees       Tenure (years) 365 3.69 1.196      NA       NA    NA       NA
+  employees Psychological safety 365 3.35 0.255 -0.0524 3.18e-01    NA       NA
+  employees       Accountability 365 4.25 0.602 -0.2144 3.61e-05 0.372 2.05e-13
+  employees  In-role performance 365 4.37 0.312 -0.1608 2.05e-03 0.157 2.70e-03
+ unit means       Tenure (years)  37 3.73 0.553      NA       NA    NA       NA
+ unit means Psychological safety  37 3.34 0.105 -0.1811 2.84e-01    NA       NA
+ unit means       Accountability  37 4.21 0.555 -0.5001 1.62e-03 0.637 2.28e-05
+ unit means  In-role performance  37 4.36 0.148 -0.3635 2.70e-02 0.225 1.82e-01
+    r3       p3 r4 p4
+    NA       NA NA NA
+    NA       NA NA NA
+    NA       NA NA NA
+ 0.276 8.72e-08 NA NA
+    NA       NA NA NA
+    NA       NA NA NA
+    NA       NA NA NA
+ 0.387 1.81e-02 NA NA

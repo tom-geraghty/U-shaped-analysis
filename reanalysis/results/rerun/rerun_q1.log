@@ -1,0 +1,10 @@
+2026-12-17 12:05:36 S1 performance n = 474 
+2026-12-17 12:06:27 S2 inrole n = 284 
+2026-12-17 12:07:37 S2 service n = 301 
+2026-12-17 12:08:43 S3 performance n = 365 
+2026-12-17 12:09:50 S4 performance n = 82 
+2026-12-17 12:10:20 S5 service n = 800 
+2026-12-17 12:33:04 S5 productivity n = 800 
+2026-12-17 12:38:32 S1u performance n = 427 
+There were 24 warnings (use warnings() to see them)
+done

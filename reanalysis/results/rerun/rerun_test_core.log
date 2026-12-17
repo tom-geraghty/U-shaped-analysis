@@ -1,0 +1,19 @@
+PASS printed_match within rounding 
+PASS printed_match integer-like 
+PASS counts: 474 observations and 11 clusters found 
+PASS grid: Study 1 safety on sevenths 
+PASS grid: a value off the grid is caught 
+PASS descriptives: runs and returns one row per statistic 
+PASS descriptives: an exact mean and SD are matched 
+PASS dots: points within one pixel all match 
+PASS dots: points shifted five pixels mostly fail 
+PASS bootstrap's CR1 formula equals sandwich::vcovCL 
+PASS two lines: strong inverted U detected 
+PASS two lines: straight line not called an inverted U 
+PASS breakpoint: long covariate lists do not trigger the dropped-formula warning (patched twolines) 
+PASS few clusters: wild bootstrap p reported 
+PASS unit means: runs 
+PASS binned means: every bin has at least 10 
+PASS fall size: returns an estimate, interval and verdict 
+
+ 0 failure(s)

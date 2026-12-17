@@ -1,0 +1,17 @@
+PASS scale score: the mean of the items, reverse-coded as stated, is recognised 
+PASS scale score: forgetting the reverse-coding is caught 
+PASS alpha: a known formula case (two identical items give 1) 
+PASS ICC1 is unbiased for a known group effect (true 0.2; average over 200 data sets) 
+PASS ICC2 equals k ICC1 / (1 + (k - 1) ICC1) with equal groups 
+PASS rwg(J): perfect agreement gives 1 
+PASS rwg(J): uniform random answers give values near 0 
+PASS rwg(J): groups of one are left out 
+PASS group sizes: mean, harmonic mean and groups of one 
+PASS ICC consistency: an exact pair implies its own group size 
+PASS ICC consistency: printed pairs are all checked (S1, S4 x2, S5 x2) 
+PASS category shares sum to 1 
+PASS Study 5 panel: stores by years contributed 
+PASS tenure: months flagged 
+PASS tenure: years not flagged 
+
+ 0 failure(s)

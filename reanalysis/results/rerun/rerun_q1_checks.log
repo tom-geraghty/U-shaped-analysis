@@ -1,0 +1,40 @@
+  study version
+1    S1   paper
+2    S1 updated
+               item   which paper updated
+1              rows           474     427
+2         variables            10      10
+3 variables only in   paper     0      NA
+4 variables only in updated    NA       0
+5 variables in both            10      10
+  rows_only_in_paper rows_only_in_updated identical_as_sets
+1                  0                    0             FALSE
+            run version                verdict agree
+1    as planned   paper rises above breakpoint  TRUE
+2    as planned updated rises above breakpoint  TRUE
+3 no covariates   paper rises above breakpoint  TRUE
+4 no covariates updated rises above breakpoint  TRUE
+5    unit means   paper          no inverted U  TRUE
+6    unit means updated          no inverted U  TRUE
+              job                         step
+1 S5 productivity two lines, fall, sensitivity
+2      S5 service two lines, fall, sensitivity
+3  S3 performance two lines, fall, sensitivity
+4 S5 productivity two lines, fall, sensitivity
+5      S5 service two lines, fall, sensitivity
+6  S3 performance two lines, fall, sensitivity
+                                                                                                                                                                      message
+1                       HC1 covariances become (close to) singular if hat values are (close to) 1 as for observation(s) 308, 328, 602, 611, 658, 687, 699, 730, 754, 759, ...
+2                       HC1 covariances become (close to) singular if hat values are (close to) 1 as for observation(s) 308, 328, 602, 611, 658, 687, 699, 730, 754, 759, ...
+3                                                                          HC1 covariances become (close to) singular if hat values are (close to) 1 as for observation(s) 60
+4 HC3 covariances are numerically unstable for hat values close to 1 (and undefined if exactly 1) as for observation(s) 308, 328, 602, 611, 658, 687, 699, 730, 754, 759, ...
+5 HC3 covariances are numerically unstable for hat values close to 1 (and undefined if exactly 1) as for observation(s) 308, 328, 602, 611, 658, 687, 699, 730, 754, 759, ...
+6                                                    HC3 covariances are numerically unstable for hat values close to 1 (and undefined if exactly 1) as for observation(s) 60
+  count
+1     4
+2     4
+3     4
+4     4
+5     4
+6     4
+warnings: 24 

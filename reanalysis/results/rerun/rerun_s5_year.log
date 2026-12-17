@@ -1,0 +1,92 @@
+Warning message:
+In summary.lm(lm(seniority ~ cluster + yearf, data = d)) :
+  essentially perfect fit: summary may be unreliable
+R-squared of seniority on store and year fixed effects: 1 
+2026-12-17 12:40:00 service A 
+2026-12-17 12:43:57 service B 
+2026-12-17 12:48:04 service C 
+2026-12-17 12:50:14 productivity A 
+2026-12-17 12:54:11 productivity B 
+2026-12-17 12:57:59 productivity C 
+There were 32 warnings (use warnings() to see them)
+   year store_years   safety accountability  service productivity seniority
+15   15         179 3.331434       4.765363 8.729184     511.7597  12.98425
+16   16         206 3.003488       4.073291 9.215830     512.2984  13.12383
+17   17         202 3.498411       4.709537 9.194431     518.4474  13.35332
+18   18         213 3.711072       4.624754 9.292293     521.9307  13.93183
+       outcome spec          covariates       slope          se         lo95
+1      service    A seniority + cluster -0.20414139  0.04958301  -0.30184091
+2      service    B     cluster + yearf  0.05392153  0.05734146  -0.05906541
+3      service    C   seniority + yearf  0.17488808  0.04898306   0.07837073
+4 productivity    A seniority + cluster -3.28637090  2.71044089  -8.62708650
+5 productivity    B     cluster + yearf -6.54742873  3.91507994 -14.26179305
+6 productivity    C   seniority + yearf -7.74192191 12.73217507 -32.82969499
+        hi95            p
+1 -0.1064419 5.364059e-05
+2  0.1669085 3.480289e-01
+3  0.2714054 4.346677e-04
+4  2.0543447 2.265814e-01
+5  1.1669356 9.582473e-02
+6 17.3458512 5.437531e-01
+       outcome spec  test_xc test_slope1      test_p1  test_slope2    test_p2
+1      service    A 3.681764  -0.2378838 9.759965e-05  0.001210559 0.99531153
+2      service    B 3.066667   0.0777582 5.958542e-01  0.100794153 0.25571968
+3      service    C 3.439357   0.1152989 1.177124e-01 -0.040887593 0.70895516
+4 productivity    A 3.676067  -7.0695560 4.951836e-02  1.284439633 0.94882408
+5 productivity    B 3.489191  -7.3934292 1.550637e-01 15.099603258 0.21708744
+6 productivity    C 3.658231 -11.3435839 4.190413e-01 66.994952236 0.04621215
+  test_inverted_u turn_slope2   turn_p2 fall_fall_sd fall_lo95_sd fall_hi95_sd
+1           FALSE   0.7380635 0.3468772   0.63217031   0.02744259    1.3112692
+2           FALSE   0.1999013 0.7837568   0.00000000   0.00000000    0.4160006
+3           FALSE  -0.9804420 0.2551247   0.13677951   0.00000000    0.9090145
+4           FALSE          NA        NA   0.08842826   0.00000000    0.3242629
+5           FALSE          NA        NA   0.08603297   0.00000000    0.3915206
+6           FALSE          NA        NA   0.20831631   0.00000000    0.9458294
+  fall_verdict
+1 undetermined
+2 undetermined
+3 undetermined
+4 undetermined
+5 undetermined
+6 undetermined
+       outcome spec      edf x_at_peak drop_peak_to_top peak_inside
+1      service    A 2.457750  1.876667        0.4334638        TRUE
+2      service    B 1.000390  4.400000        0.0000000       FALSE
+3      service    C 1.000543  4.400000        0.0000000       FALSE
+4 productivity    A 1.004056  1.876667        8.2825934        TRUE
+5 productivity    B 1.742958  1.876667       13.9595956        TRUE
+6 productivity    C 1.010123  1.876667       19.5146991        TRUE
+                            outcome spec                  term    estimate
+safety                      service    B                safety  -0.5787165
+accountability              service    B        accountability  -0.5772636
+safety:accountability       service    B safety:accountability   0.1487372
+safety1                productivity    B                safety -30.4194405
+accountability1        productivity    B        accountability  -9.2265561
+safety:accountability1 productivity    B safety:accountability   5.0195443
+                               se
+safety                  0.5962905
+accountability          0.4710457
+safety:accountability   0.1359998
+safety1                38.7813098
+accountability1        30.4626543
+safety:accountability1  8.8382184
+          outcome accountability_pct        slope         lo95        hi95
+10%       service                10%   0.01623236  -0.13669740  0.16916212
+20%       service                20%   0.03373087  -0.10139983  0.16886157
+30%       service                30%   0.04515351  -0.08128119  0.17158822
+40%       service                40%   0.09060096  -0.03319575  0.21439768
+50%       service                50%   0.11307323  -0.02818441  0.25433086
+60%       service                60%   0.12955595  -0.02991984  0.28903173
+70%       service                70%   0.14372140  -0.03390276  0.32134557
+80%       service                80%   0.15795125  -0.03955211  0.35545462
+90%       service                90%   0.16496957  -0.04280348  0.37274261
+10%1 productivity                10% -10.34126311 -21.06891423  0.38638801
+20%1 productivity                20%  -9.75072792 -19.42756248 -0.07389335
+30%1 productivity                30%  -9.36523953 -18.53985444 -0.19062463
+40%1 productivity                40%  -7.83149094 -16.88341718  1.22043531
+50%1 productivity                50%  -7.07310281 -17.16052045  3.01431482
+60%1 productivity                60%  -6.51684837 -17.70142473  4.66772799
+70%1 productivity                70%  -6.03879619 -18.33123775  6.25364538
+80%1 productivity                80%  -5.55857099 -19.07785473  7.96071275
+90%1 productivity                90%  -5.32171877 -19.47918617  8.83574864
+done

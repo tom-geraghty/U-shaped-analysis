@@ -1,0 +1,32 @@
+PASS A: placeholder files are not taken as data 
+PASS A: an unrecognised file name is left out with a warning 
+PASS A: the '_paper' file is primary for each study 
+PASS A: primary comes first within each study 
+PASS A: if the read-me or authors name another file, it becomes primary and the other is still kept 
+PASS A: an override naming a file that is not there is an error 
+PASS A: an identical copy is reported identical 
+PASS A: a variable only in the second file is named 
+PASS A: changed values are counted, by variable 
+PASS A: the files are not reported identical 
+PASS A: a re-ordering is told apart from a change (differs by position, same rows as a set) 
+PASS A: dropped rows are counted 
+PASS A: Study 1 is run twice (paper, then updated), Study 2 once 
+PASS A: the file differences come with Study 1's results, and none for Study 2 
+PASS A: a disagreement on Hypothesis 1 between the two files is flagged, and both verdicts kept 
+PASS C: thin-plate spline, smoothing by REML, covariates in the model 
+PASS C: a 95% band is returned around the curve 
+PASS C: on a straight line the curve does not fall at the top (drop under 0.1 SD of the outcome) 
+PASS C: on a strong inverted U the curve peaks inside the range and falls after it 
+PASS C: a factor covariate is held at its reference level 
+PASS D: one row for each setting in search (a): the 2023 default and the nine listed grid settings 
+PASS D: the top is read from the raw effects as well as from the lowess line 
+PASS D: the raw mean is the mean of the top 2.5% of scores' pointwise effects 
+PASS D: the top 2.5% of 474 is 12 observations 
+PASS D rule: intervals at the top that include zero give no evidence of a negative effect 
+PASS D rule: an interval wholly below zero is not counted as evidence of a fall 
+PASS D rule: intervals wholly above zero are reported as a positive effect 
+PASS D rule: the reading never counts as evidence of a fall 
+PASS D rule: only the observations at the highest score are read 
+PASS D: the effect plot with a histogram beneath is written 
+
+ 0 failure(s)
