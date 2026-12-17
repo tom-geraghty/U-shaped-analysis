@@ -145,9 +145,13 @@ lying farther out than the published plot, Stata (R):
 | 2 Straight line, grid | No | 20.0 (19.2) | 13.0 (12.2) | 4.8 (6.5) | 0.8 (0.5) |
 
 Reading. At the package's default width (2) and below, the published plot looks most like data with no fall at the
-top: the paper's own squared-term model, which falls at low safety and then rises ever faster. At four times the
-default, it looks most like the same low-end shape with a real fall above 4.5 (59.5% against 14.0% and 8.5%). At eight
-times, nothing fits well, and only the two recipes with a fall, and one without, stay above the 5% bar. So the answer
+top: the paper's own squared-term model, which falls at low safety and then rises ever faster. At twice the default
+(width 4), it looks most like the same low-end shape with a real fall above 4.5 (59.5% against 14.0% and 8.5%). At
+four times the default (width 8), nothing fits well, and only the two recipes with a fall, and one without, stay above
+the 5% bar. (Corrected 17 December, 16:30: this paragraph first called widths 4 and 8 "four times" and "eight times"
+the default; the default is 2, as the second reviewer pointed out.) The percentages are compatibility scores: the
+share of a recipe's own plots lying farther from its centre than the published plot. They are not probabilities that
+a shape is true, and "not ruled out" does not make a shape a good explanation. So the answer
 depends on the kernel width the paper did not report: at the default the closest shapes have no fall at the top; at
 wider widths a fall above 4.5 fits better. Both kinds stay "not ruled out" at widths 1 to 4. The proper tests on these
 recipes (two-lines, squared term) do not use the smoother and stand as before (`figure1-search/DEVIATIONS.md`).
@@ -166,7 +170,15 @@ least as large as the published one in 22% to 48% of datasets across the five st
 Tie order. For each of the 3,000 datasets, 20 random orderings of tied safety scores changed Stata's end value by at
 most 4e-11, and never its sign. The end is computed at the highest score, where every tied observation sits in the
 same window whatever the order. Averaging tied values (stage 6) and taking the last rank (stages 1 to 5) give the same
-sign in 2,994 of 3,000 datasets; the six that differ sit within rounding of zero.
+sign in 2,994 of 3,000 datasets. The six that differ all have ends near zero, but not all within rounding: the
+largest pair is -0.0068 against +0.0103 (Study 1, rises then flat, run 68); the others lie within 0.009 of zero
+(`fall-size/fallsize_stata_*.csv`, columns `s_end` and `s_end_last`). Corrected 17 December, 16:30, at the second
+reviewer's prompting: this sentence first said all six sat within rounding of zero.
+
+Integration (second reviewer, 17 December). `fallsize_all.R` and its Stata copy clip the line at zero before the
+trapezoid rule rather than interpolating the exact crossing, as `whole-curve/run.R` does. This can slightly overstate
+the size of a fall. The effect has not been measured; the share of datasets with a fall, and the end values, are
+unaffected.
 
 ## Checks of the second reviewer's calculations (17 December 2026)
 

@@ -39,6 +39,10 @@ are kept apart and labelled.
 - Hypothesis 2: "the authors' data contain too few high-safety, low-accountability cases to test the claim, so the
   study provides no evidence for it."
 
+The Hypothesis 2 sentence is about the harm the paper claims at high safety and low accountability. It does not deny
+moderation: within the paper's own models, the slope at high safety differs by accountability in Study 3 and for
+Study 5 service (`results/contrast/`), mostly through a positive slope where accountability is high.
+
 ## How to run it again
 
 1. Get the deposit from https://osf.io/p3r2q/ and unpack it into one folder, `<dep>`. Check the six data files and
