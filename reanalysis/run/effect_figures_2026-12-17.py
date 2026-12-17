@@ -9,7 +9,10 @@ scores equals the average binned outcome (bins weighted by size), i.e. fixed eff
 reference unit. For Study 5 the spline is the registered within-store model (store fixed effects, no year effects);
 see results/s5_year/ for the exploratory model with year effects.
 Panel b: the paper's method (KRLS) at the setting that reproduces the published figure: each observation's slope with
-its 95% interval, and the lowess smooth (span 0.8) of those slopes, as drawn in the paper.
+its 95% interval, and the lowess smooth (span 0.8) of those slopes, as drawn in the paper. Revised 17 December 2026,
+16:40: the smooth is now Stata's lowess (window by rank, truncated at the ends; tied safety scores averaged), which
+drew the published lines (results/lowess_check/); the first version used R's lowess (results/q1/krls_line_*.csv),
+which ends with the opposite sign in Study 1.
 Panel c: number of observations at each safety score, in bins of 0.1.
 Dashed line: the paper's stated turning point, where it states one.
 (The figures in the results folder were drawn by the same code in a Claude Science cell with its style helpers; this
@@ -38,6 +41,15 @@ JOBS = [("S1", "performance", "Study 1, in-role performance\n(paper file)", 4.75
         ("S4", "performance", "Study 4, unit performance", None),
         ("S5", "service", "Study 5, store service quality", 4.09),
         ("S5", "productivity", "Study 5, store productivity", None)]
+def stata_lowess(x, y, bw=0.8):
+    o = np.argsort(x, kind="stable"); x, y = np.asarray(x, float)[o], np.asarray(y, float)[o]; n = len(x); k = int(np.floor((n * bw - .5) / 2)); out = np.empty(n)
+    for i in range(n):
+        lo, hi = max(0, i - k), min(n, i + k + 1); dx = x[lo:hi] - x[i]; yy = y[lo:hi]; dl = 1.0001 * np.max(np.abs(dx))
+        w = (1 - (np.abs(dx) / dl) ** 3) ** 3 if dl > 0 else np.ones(len(dx))
+        s0, s1, s2, t0, t1 = w.sum(), w @ dx, w @ (dx * dx), w @ yy, w @ (dx * yy); det = s0 * s2 - s1 * s1
+        out[i] = (s2 * t0 - s1 * t1) / det if det > 1e-15 else t0 / s0
+    g = pd.Series(out).groupby(x).mean()   # one value per safety score, ties averaged
+    return g.index.values, g.values
 BLUE, GREY, ORANGE = "#1F5A96", "#7A7A7A", "#B85C14"
 bins_all = pd.read_csv(R / "q1_binned_means.csv")
 for st, y, title, turn in JOBS:
@@ -55,7 +67,8 @@ for st, y, title, turn in JOBS:
     a.set_ylabel("Outcome"); a.yaxis.set_major_locator(MaxNLocator(5))
     b.vlines(pts.x, pts.lo, pts.hi, color=GREY, alpha=0.22, lw=0.6)
     b.plot(pts.x, pts.effect, "o", ms=2, color=GREY, alpha=0.8, mec="none")
-    b.plot(ln.x, ln.y, color=BLUE, lw=1.6, ls=(0, (5, 1.5)))
+    sx, sy = stata_lowess(pts.x.values, pts.effect.values)
+    b.plot(sx, sy, color=BLUE, lw=1.6, ls=(0, (5, 1.5)))
     b.axhline(0, color="black", lw=0.7)
     b.set_ylabel("Slope per point of\nsafety (paper's method)"); b.yaxis.set_major_locator(MaxNLocator(5))
     lo, hi = pts.x.min(), pts.x.max()
@@ -64,7 +77,7 @@ for st, y, title, turn in JOBS:
     handles = [Patch(color=BLUE, alpha=0.4, label="Spline, 95% band"),
                Line2D([], [], marker="s", ls="none", color="black", ms=3, label="Binned mean, 95% CI"),
                Line2D([], [], marker="o", ls="none", color=GREY, ms=3, label="Slope per observation"),
-               Line2D([], [], color=BLUE, lw=1.6, ls=(0, (5, 1.5)), label="Smoothed slope (as in paper)")]
+               Line2D([], [], color=BLUE, lw=1.6, ls=(0, (5, 1.5)), label="Smoothed slope (Stata's lowess, as in paper)")]
     if turn is not None:
         for ax in axs: ax.axvline(turn, color=ORANGE, ls="--", lw=1)
         handles.append(Line2D([], [], color=ORANGE, ls="--", lw=1, label="Paper's turning point"))
@@ -73,5 +86,12 @@ for st, y, title, turn in JOBS:
         ax.text(-0.18, 1.02, L, transform=ax.transAxes, fontsize=10, fontweight="bold", va="bottom")
         ax.margins(x=0.03)
     a.set_title(f"{title}, n = {n}")
+    # Shows: Effect plot per outcome: binned means and spline (a), each observation's KRLS slope with Stata's smoothed line (b), and counts by safety (c).
+    # Methods:
+    # 1. Panel a: mean outcome in bins of safety with 95% intervals, and the registered penalised spline with its 95% band, shifted to the binned means.
+    # 2. Panel b: KRLS at the setting that reproduces the published figure; each observation's slope and 95% interval.
+    # 3. Panel b line: Stata's lowess (span 0.8) of those slopes, tied safety scores averaged, as in the published figures.
+    # 4. Panel c: number of observations per 0.1 of safety; dashed line at the paper's stated turning point.
+    # Changed: the smoothed line now uses Stata's lowess instead of R's.
     fig.savefig(OUT / f"effect_{st}_{y}.png")
     plt.close(fig)
