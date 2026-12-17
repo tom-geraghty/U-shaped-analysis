@@ -68,3 +68,31 @@ of endpoints sitting near zero. The two-lines and quadratic columns are unchange
 Reading. Read the paper's way, with its smoother, the chart shows a false fall in 44% to 83.5% of samples from real
 data where the direction is not in doubt (R: 20.5% to 77%). The two-lines test finds a rise and fall in 3 of the
 1,600 samples, as before.
+
+## Stage 5: real team safety scores with a synthetic outcome (200 samples per row)
+
+Script `hybrid-test/run_stata.R` on `hybrid-test/data/safety_scores.csv` (161 teams, Verwijs and Russo, Zenodo
+10.5281/zenodo.10092333; mean 5.542, SD 0.661, the advance check passed). Results `hybrid-test/results-stata/`;
+log `hybrid-test/results-stata.log`.
+
+Faithfulness. Same samples. The R-lowess rates match the original run (`hybrid-test/results/summary.txt`) to within
+three samples in 200 (for example straight line at 10%: 105 against 106; real fall at 25%: 115 against 112), from the
+same small fit differences. The two-lines and squared-term columns are unchanged.
+
+| Truth, share of variance | R line falls (original run) | Stata line falls |
+|---|---|---|
+| Straight line, 10% | 53.0% | 75.5% |
+| Rises then flat, 10% | 79.0% | 67.5% |
+| Real fall, 10% | 70.5% | 83.5% |
+| Straight line, 5% | 66.5% | 82.0% |
+| Rises then flat, 5% | 77.0% | 74.5% |
+| Real fall, 5% | 78.0% | 92.5% |
+| Straight line, 25% | 34.5% | 60.0% |
+| Rises then flat, 25% | 72.5% | 67.0% |
+| Real fall, 25% | 56.0% | 78.0% |
+| Straight line, 82 teams, 10% | 65.0% | 85.5% |
+
+Reading. On real team scores, with the paper's smoother, a straight line draws a fall in about three samples in four
+(75.5%; R: 53%), close to the rate for a real fall (83.5%). The chart cannot tell the two apart. The rise-then-flat
+rows move the other way (67.5% against 79%), but stay high. The two-lines test finds a rise and fall in at most
+5.5% of samples, and in 0.5% where the truth is a straight line.

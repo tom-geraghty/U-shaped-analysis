@@ -1,0 +1,42 @@
+HYBRID TEST: real team safety scores (Verwijs and Russo, Zenodo 10.5281/zenodo.10092333), synthetic outcome
+
+Safety scores: 161 teams, mean 5.542, SD 0.661, min 2.83, max 6.92, skewness -0.78
+  quantiles 2.5 / 25 / 50 / 75 / 97.5 %: 4.19 5.10 5.63 6.00 6.67 
+  teams at or above 6.5: 7; above the 97.5th percentile (6.67): 4; distinct values: 107
+  2.5 to 3.0    1 #
+  3.0 to 3.5    0 
+  3.5 to 4.0    2 ##
+  4.0 to 4.5    7 #######
+  4.5 to 5.0   23 #######################
+  5.0 to 5.5   36 ####################################
+  5.5 to 6.0   52 ####################################################
+  6.0 to 6.5   33 #################################
+  6.5 to 7.0    7 #######
+
+Share of datasets where each method showed a fall (95% Wilson interval)
+plot = the lowess line through the KRLS slopes is below zero at the highest safety score
+two-lines = first line positive and second line negative, both p < .05; squared term = negative, p < .05, turning point inside the data
+
+all 161 teams; straight line explains 10% of variance
+  straight line                          plot 105 of 200 =  52.5% (46 to 59) | Stata plot 151 of 200 =  75.5% (69 to 81) | two-lines   1 of 200 =   0.5% ( 0 to  3) | squared term   6 of 200 =   3.0% ( 1 to  6)
+  rises then flat above the mean         plot 158 of 200 =  79.0% (73 to 84) | Stata plot 135 of 200 =  67.5% (61 to 74) | two-lines   7 of 200 =   3.5% ( 2 to  7) | squared term  33 of 200 =  16.5% (12 to 22)
+  real fall above the 97.5th percentile  plot 141 of 200 =  70.5% (64 to 76) | Stata plot 167 of 200 =  83.5% (78 to 88) | two-lines   4 of 200 =   2.0% ( 1 to  5) | squared term   8 of 200 =   4.0% ( 2 to  8)
+
+all 161 teams; straight line explains 5% of variance
+  straight line                          plot 135 of 200 =  67.5% (61 to 74) | Stata plot 164 of 200 =  82.0% (76 to 87) | two-lines   1 of 200 =   0.5% ( 0 to  3) | squared term   3 of 200 =   1.5% ( 1 to  4)
+  rises then flat above the mean         plot 153 of 200 =  76.5% (70 to 82) | Stata plot 149 of 200 =  74.5% (68 to 80) | two-lines   4 of 200 =   2.0% ( 1 to  5) | squared term  16 of 200 =   8.0% ( 5 to 13)
+  real fall above the 97.5th percentile  plot 156 of 200 =  78.0% (72 to 83) | Stata plot 185 of 200 =  92.5% (88 to 95) | two-lines   2 of 200 =   1.0% ( 0 to  4) | squared term   2 of 200 =   1.0% ( 0 to  4)
+
+all 161 teams; straight line explains 25% of variance
+  straight line                          plot  69 of 200 =  34.5% (28 to 41) | Stata plot 120 of 200 =  60.0% (53 to 67) | two-lines   1 of 200 =   0.5% ( 0 to  3) | squared term   5 of 200 =   2.5% ( 1 to  6)
+  rises then flat above the mean         plot 145 of 200 =  72.5% (66 to 78) | Stata plot 134 of 200 =  67.0% (60 to 73) | two-lines  11 of 200 =   5.5% ( 3 to 10) | squared term  87 of 200 =  43.5% (37 to 50)
+  real fall above the 97.5th percentile  plot 115 of 200 =  57.5% (51 to 64) | Stata plot 156 of 200 =  78.0% (72 to 83) | two-lines   1 of 200 =   0.5% ( 0 to  3) | squared term   5 of 200 =   2.5% ( 1 to  6)
+
+82 of the 161 teams; straight line explains 10% of variance
+  straight line                          plot 130 of 200 =  65.0% (58 to 71) | Stata plot 171 of 200 =  85.5% (80 to 90) | two-lines   2 of 200 =   1.0% ( 0 to  4) | squared term   7 of 200 =   3.5% ( 2 to  7)
+
+Warning messages:
+1: In data.frame(which = w, run = pick[w], x = o$x, slope = o$pw, line_x = o$l8$x[order(order(o$x))],  :
+  row names were found from a short variable and have been discarded
+2: In data.frame(which = w, run = pick[w], x = o$x, slope = o$pw, line_x = o$l8$x[order(order(o$x))],  :
+  row names were found from a short variable and have been discarded
