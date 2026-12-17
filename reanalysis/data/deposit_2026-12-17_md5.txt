@@ -1,0 +1,7 @@
+c5ee69551efa502c3ee94691121491f1  DatafileStudy1_paper.dta
+ad84bb4797fd9f27a291104d180dbaae  DatafileStudy1_updated.dta
+dec449e4e5b51d1d38f8e9e5c89ed64a  DatafileStudy2_paper.dta
+e2722732b4e14f2216f2fcfb3f36625a  DatafileStudy3_paper.dta
+646b489edb2e0755a0717a915678ae8f  DatafileStudy4_paper.dta
+d5756d76713e281638698c68d5ede34f  DatafileStudy5_paper.dta
+aef1ac7540afdda90a7dfa84a1de61dd  READ__ME.txt
