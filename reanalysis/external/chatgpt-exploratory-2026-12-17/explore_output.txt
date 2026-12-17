@@ -1,0 +1,84 @@
+DEDUP True
+dup group distribution {1.0: 20, 10.0: 15, 2.0: 9, 9.0: 3}
+duplicates safety perf means {'PsychoSafety': 3.393617021276596, 'PerformanceIndvidual': 3.7004909983633385}
+duplicates high 0
+
+STUDY 1 paper n 474 k 4.75 upper 9 upper groups 4 distinct upper x 4
+raw means                 n      x      y
+x                              
+(-inf, 3.97]  379  3.090  3.598
+(3.97, 4.75]   86  4.247  4.053
+(4.75, inf]     9  4.950  4.368
+continuous hinge slope {'lo': 0.206, 'hi': 1.566} CI upper [-0.138, 3.271] p 0.0677
+
+STUDY 1 updated n 427 k 4.75 upper 9 upper groups 4 distinct upper x 4
+raw means                n      x      y
+x                             
+(-inf, 4.0]  349  3.097  3.609
+(4.0, 4.75]   69  4.290  4.037
+(4.75, inf]    9  4.950  4.368
+continuous hinge slope {'lo': 0.193, 'hi': 1.696} CI upper [-0.031, 3.422] p 0.0536
+
+STUDY 2 paper n 284 k 6.3 upper 10 upper groups 9 distinct upper x 3
+raw means                n      x      y
+x                             
+(-inf, 5.0]  234  3.666  2.842
+(5.0, 6.3]    40  5.612  3.375
+(6.3, inf]    10  6.600  3.700
+continuous hinge slope {'lo': 0.173, 'hi': 0.556} CI upper [-1.935, 3.046] p 0.6567
+
+STUDY 3 paper n 365 k 3.7 upper 29 upper groups 17 distinct upper x 27
+raw means                  n      x      y
+x                               
+(-inf, 3.575]  292  3.264  4.344
+(3.575, 3.7]    44  3.633  4.540
+(3.7, inf]      29  3.781  4.379
+continuous hinge slope {'lo': 0.186, 'hi': -0.636} CI upper [-1.707, 0.435] p 0.2365
+
+STUDY 4 paper n 82 k 5.56 upper 37 upper groups 3 distinct upper x 33
+raw means n/a
+continuous hinge slope {'lo': 0.592, 'hi': 0.162} CI upper [-0.802, 1.125] p 0.6303
+
+STUDY 5 paper n 800 k 4.09 upper 20 upper groups 20 distinct upper x 16
+raw means                  n      x      y
+x                               
+(-inf, 3.763]  640  3.256  9.075
+(3.763, 4.09]  140  3.894  9.301
+(4.09, inf]     20  4.171  9.375
+continuous hinge slope {'lo': -0.216, 'hi': 0.899} CI upper [-0.287, 2.086] p 0.1366
+y~x+cov slope 0.183 CI [0.114, 0.251]
+y~x+cov+C(fe) slope -0.204 CI [-0.302, -0.106]
+y~x+cov+C(fe)+C(Year) slope 0.054 CI [-0.059, 0.167]
+Productivity_P~x+cov slope -1.506 CI [-16.631, 13.619]
+Productivity_P~x+cov+C(fe) slope -3.286 CI [-8.627, 2.054]
+Productivity_P~x+cov+C(fe)+C(Year) slope -6.547 CI [-14.269, 1.174]
+CORNER 3 r 0.3718738925441582 SD 0 0 thirds 17 11 limits 3.60463952027179 3.649497418358539
+unique group scores        PsychoSafety  Accountability
+count         37.00           37.00
+mean           9.76            9.38
+std            3.28            3.07
+min            1.00            1.00
+25%            8.00            8.00
+50%           11.00           10.00
+75%           12.00           11.00
+max           14.00           14.00
+CORNER 4 r -0.22834962638589232 SD 1 1 thirds 12 2 limits 6.110042554683432 2.9267427381987305
+unique group scores        PsychoSafety  Accountability
+count          4.00            4.00
+mean          19.50           20.00
+std            8.19            9.38
+min           11.00           10.00
+25%           13.25           13.00
+50%           20.00           21.00
+75%           26.25           28.00
+max           27.00           28.00
+CORNER 5 r 0.5342877707646599 SD 1 1 thirds 18 17 limits 3.8149473860626966 4.126347421701775
+unique group scores        PsychoSafety  CoreV_2
+count        229.00   229.00
+mean           3.49     3.46
+std            0.84     0.85
+min            1.00     1.00
+25%            3.00     3.00
+50%            4.00     4.00
+75%            4.00     4.00
+max            4.00     4.00
