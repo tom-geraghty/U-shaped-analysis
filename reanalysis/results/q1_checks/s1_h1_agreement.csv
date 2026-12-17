@@ -1,0 +1,7 @@
+"run","version","verdict","agree"
+"as planned","paper","rises above breakpoint",TRUE
+"as planned","updated","rises above breakpoint",TRUE
+"no covariates","paper","rises above breakpoint",TRUE
+"no covariates","updated","rises above breakpoint",TRUE
+"unit means","paper","no inverted U",TRUE
+"unit means","updated","no inverted U",TRUE
