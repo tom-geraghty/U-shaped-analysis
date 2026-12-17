@@ -6,6 +6,7 @@ docstring.
 
 Reading note for Study 5 service: the spline in panel a is the registered within-store model (store fixed effects,
 no year effects), which slopes down, while the raw binned means, which compare stores with each other, rise. The
-exploratory model with year effects (`../s5_year/`) gives a rising straight line. Panel b's KRLS slope dips below zero
-at the top of the safety range in Studies 1, 2, 3 and 5; under the one-way rule (update D) that is not evidence of a
+exploratory model with year effects (`../s5_year/`) gives a rising straight line. In panel b, slopes for individual observations
+near the top of the safety range dip below zero in Studies 1, 2, 3 and 5, and the smoothed line ends below zero
+in Studies 2, 3 and 5 (and 4); under the one-way rule (update D) that is not evidence of a
 fall; the histograms show how few observations sit there.
