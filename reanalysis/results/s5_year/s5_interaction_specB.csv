@@ -1,0 +1,7 @@
+"outcome","spec","term","estimate","se"
+"service","B","safety",-0.578716469951345,0.596290495239943
+"service","B","accountability",-0.577263628350077,0.471045697621074
+"service","B","safety:accountability",0.148737207426392,0.135999832653037
+"productivity","B","safety",-30.4194404814183,38.7813097511268
+"productivity","B","accountability",-9.22655606816065,30.4626542664811
+"productivity","B","safety:accountability",5.01954434314616,8.83821840670505
