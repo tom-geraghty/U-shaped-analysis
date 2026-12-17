@@ -1,0 +1,15 @@
+"study","variable","groups_with_2plus","groups_constant"
+"S1","safety",11,0
+"S1","performance",11,0
+"S1","tenure",11,0
+"S1u","safety",11,0
+"S1u","performance",11,0
+"S1u","tenure",11,0
+"S2","safety",58,0
+"S2","inrole",58,2
+"S2","service",58,1
+"S2","tenure",58,0
+"S3","safety",36,0
+"S3","accountability",36,0
+"S3","performance",36,0
+"S3","tenure",36,0
