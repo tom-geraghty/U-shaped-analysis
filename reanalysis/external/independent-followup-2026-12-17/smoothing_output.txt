@@ -1,0 +1,8 @@
+1 y False R-style endpoint 0.15787671791806965 Stata manual endpoint -0.16855761532918756 max-x Stata mean -0.16855761532798574 Stata peak 0.4463295368202133
+1 y True R-style endpoint 0.16360635324595862 Stata manual endpoint -0.10949055854283007 max-x Stata mean -0.10949055854176766 Stata peak 0.40257609466827615
+2 y False R-style endpoint -0.0213339743450522 Stata manual endpoint -0.22288927675058154 max-x Stata mean -0.22288927675007922 Stata peak 0.28142946843568606
+2 service False R-style endpoint 0.017636383607672182 Stata manual endpoint 0.004022631630005799 max-x Stata mean 0.004022631630065563 Stata peak 0.022233383613836467
+3 y False R-style endpoint -0.15194724388257755 Stata manual endpoint -0.19192611831472794 max-x Stata mean -0.19192611831472794 Stata peak 0.1598342400592177
+4 y False R-style endpoint -0.07991945714527174 Stata manual endpoint -0.06794446117878404 max-x Stata mean -0.06794446117878404 Stata peak 0.3839144875552351
+5 service False R-style endpoint -0.14559482480928906 Stata manual endpoint -0.4292927917907488 max-x Stata mean -0.4292927917907488 Stata peak 0.38157586828219475
+5 productivity False R-style endpoint 63.07598595917496 Stata manual endpoint 32.086081030589575 max-x Stata mean 32.086081030589575 Stata peak 32.87707846387034

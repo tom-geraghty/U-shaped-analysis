@@ -1,0 +1,5 @@
+n 427 simulations 1000 seed 20261217 OLS DGP {'Intercept': 2.895786631454656, 'x': 0.2447675656647849, 't': -0.0027988397177636467} residual sd 0.7245040631653743 fixed sigma 2 lambda 7.84460930919194; continuous outcomes; no clipping; no LOO re-selection
+R-style LOWESS negative 459 0.459 mean slope 0.01536554789209679
+Stata manual LOWESS negative 717 0.717 mean slope -0.0761439978720644
+raw max-score mean negative 853 0.853 mean slope -0.09760910892516944
+paired endpoint signs: both negative 427 Stata only 290 R only 32 neither 251
