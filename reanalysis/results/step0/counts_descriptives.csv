@@ -1,0 +1,68 @@
+"study","check","published","found","match"
+"S1","observations",474,474,TRUE
+"S1","clusters",11,11,TRUE
+"S1","tenure mean",5.504,5.50424050632911,TRUE
+"S1","tenure sd",7.306,7.30617187856961,TRUE
+"S1","safety mean",3.335,3.33554297135243,FALSE
+"S1","safety sd",0.751,0.751349464828815,TRUE
+"S1","performance mean",3.695,3.69506653683869,TRUE
+"S1","performance sd",0.752,0.751564832751655,TRUE
+"S1","r(tenure, safety)",-0.1724,-0.172384571159247,TRUE
+"S1","r(tenure, performance)",-0.0789,-0.078877785527102,TRUE
+"S1","r(safety, performance)",0.2595,0.25951462095821,TRUE
+"S2","observations",301,301,TRUE
+"S2","clusters",58,58,TRUE
+"S2","tenure mean",31.94,31.9401993355482,TRUE
+"S2","tenure sd",18.67,18.6655586208075,TRUE
+"S2","safety mean",4.02,4.01993355481728,TRUE
+"S2","safety sd",1.306,1.30624193607858,TRUE
+"S2","service mean",2.505,2.50498338870432,TRUE
+"S2","service sd",1.127,1.12730138667076,TRUE
+"S2","inrole mean",2.947,2.94718309859155,TRUE
+"S2","inrole sd",1.389,1.3892669680108,TRUE
+"S2","r(tenure, safety)",0.00964,0.00964184452106926,TRUE
+"S2","r(tenure, service)",-0.0269,-0.0269164274299078,TRUE
+"S2","r(tenure, inrole)",0.0234,0.0234004972078566,TRUE
+"S2","r(safety, service)",0.0769,0.0768974436905881,TRUE
+"S2","r(safety, inrole)",0.187,0.187480887828287,TRUE
+"S2","r(service, inrole)",0.0192,0.0191952058495198,TRUE
+"S3","observations",365,365,TRUE
+"S3","clusters",NA,37,NA
+"S4","observations",82,82,TRUE
+"S4","clusters",4,4,TRUE
+"S4","tenure mean",14.04,14.0387669174503,TRUE
+"S4","tenure sd",4.727,4.72746663418245,TRUE
+"S4","safety mean",5.286,5.28602911782284,TRUE
+"S4","safety sd",0.824,0.824013436860587,TRUE
+"S4","accountability mean",3.827,3.82660862442557,TRUE
+"S4","accountability sd",0.9,0.899865886226837,TRUE
+"S4","performance mean",5.145,5.14502190063757,TRUE
+"S4","performance sd",0.589,0.58946534795058,TRUE
+"S4","r(tenure, safety)",0.0564,0.0563547648360707,TRUE
+"S4","r(tenure, accountability)",-0.292,-0.29159031032323,TRUE
+"S4","r(tenure, performance)",0.158,0.157553188219863,TRUE
+"S4","r(safety, accountability)",-0.228,-0.228349626385892,TRUE
+"S4","r(safety, performance)",0.483,0.482753561758816,TRUE
+"S4","r(accountability, performance)",-0.284,-0.284343675510615,TRUE
+"S5","observations",800,800,TRUE
+"S5","clusters",229,229,TRUE
+"S5","seniority mean",13.37,13.365675,TRUE
+"S5","seniority sd",8.534,8.5340295798915,TRUE
+"S5","safety mean",3.39,3.39022799391634,TRUE
+"S5","safety sd",0.425,0.424719392146358,TRUE
+"S5","accountability mean",4.536,4.53562121462387,TRUE
+"S5","accountability sd",0.409,0.409273792922097,TRUE
+"S5","service mean",9.122,9.12189782948533,TRUE
+"S5","service sd",0.487,0.487040871437359,TRUE
+"S5","productivity mean",516.295,516.295105557065,TRUE
+"S5","productivity sd",93.778,93.77782421889,TRUE
+"S5","r(seniority, safety)",-0.0843,-0.0843396248570228,TRUE
+"S5","r(seniority, accountability)",-0.1196,-0.119609373136836,TRUE
+"S5","r(seniority, service)",-0.24,-0.240008831906622,TRUE
+"S5","r(seniority, productivity)",0.509,0.508742496167754,TRUE
+"S5","r(safety, accountability)",0.534,0.53428777076466,TRUE
+"S5","r(safety, service)",0.178,0.178375000843258,TRUE
+"S5","r(safety, productivity)",-0.0497,-0.049679067535796,TRUE
+"S5","r(accountability, service)",-0.0118,-0.0118275116283082,TRUE
+"S5","r(accountability, productivity)",-0.0425,-0.0424980069404493,TRUE
+"S5","r(service, productivity)",-0.2927,-0.292677109775223,TRUE
