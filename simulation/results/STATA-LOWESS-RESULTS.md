@@ -28,3 +28,18 @@ Paired, straight line: both negative 127, Stata only 40, R only 2, neither 31.
 Reading. With the smoother the paper used, a straight line with no fall draws a dip at the top in 83.5% of datasets,
 and a real fall draws one in 84.0%: the chart looks the same either way. With R's smoother the gap was 64.5% against
 78.5%. The Stata line also tracks the raw slopes at the top far more closely (167 against 171) than R's line did.
+
+## Stage 3: the kernel-width grid (Study 1 stand-in, 150 datasets per cell, seed 777)
+
+Script `../krls_official_grid_stata.R sigma 150`; log `stata_grid_sigma.log`. The R column reproduces
+`archive-2026-11-14/logs/grid_sigma.log` exactly (73%, 62%, 52%, 28% for the straight line).
+
+| Kernel width (sigma^2) | Straight line: R line | Straight line: Stata line | Real fall: R line | Real fall: Stata line |
+|---|---|---|---|---|
+| 1 | 73% | 87% | 89% | 88% |
+| 2 (the 2023 default) | 62% | 79% | 81% | 87% |
+| 4 | 52% | 69% | 79% | 81% |
+| 8 | 28% | 39% | 77% | 80% |
+
+Reading. With the paper's smoother, a straight line draws a dip in 87% to 39% of datasets across kernel widths
+(R: 73% to 28%). At the default width the two truths are 79% against 87%.
