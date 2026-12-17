@@ -10,3 +10,12 @@ exploratory model with year effects (`../s5_year/`) gives a rising straight line
 near the top of the safety range dip below zero in Studies 1, 2, 3 and 5, and the smoothed line ends below zero
 in Studies 2, 3 and 5 (and 4); under the one-way rule (update D) that is not evidence of a
 fall; the histograms show how few observations sit there.
+
+## twolines_over_data.png (17 December 2026)
+
+Performance itself, not slopes: every observation, binned means, and the two lines of the two-lines test fitted
+without covariates (the registered "no covariates" run, so the lines describe the points drawn). Data by
+`../../run/twolines_data_2026-12-17.R` (committed first; the authors' observations are written outside the
+repository), drawing by `../../run/twolines_figure_2026-12-17.py`. Above every breakpoint the line rises except in
+Study 4 (−0.22, p = .79, four organisations). Study 5 here pools stores and years; within stores and allowing for
+years, see `../s5_year/`.
