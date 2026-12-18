@@ -29,7 +29,7 @@ save(fig, "fig5_twelve_datasets_stata.png")
 # Figure 6S: how often (simulation/results/stata_summary_stages1_2.csv: 167 and 168 of 200;
 # known-answer/results-stata/summary.txt at n = 474: 58.5% and 74.0%; hybrid-test/results-stata/summary.txt: 151 of 200).
 rows = [("Synthetic survey data\n474 people", 83.5, "not run on this set"), ("Family heights\n474 children", 58.5, "0 in 200"),
-        ("Diamond prices\n474 diamonds", 74.0, "0 in 200"), ("Real team safety scores\n161 teams", 75.5, "1 in 200")]
+        ("Diamond prices\n474 diamonds", 74.0, "0 in 200"), ("Real team safety scores,\nsynthetic performance (161 teams)", 75.5, "1 in 200")]
 fig, ax = plt.subplots(figsize=(W, 4.9)); yy = [5.3, 4.2, 3.1, 2.0]
 ax.barh(yy, [r_[1] for r_ in rows], height=0.72, color=BLUE)
 ax.barh([0.45], [84.0], height=0.72, color="white", edgecolor=BLUE, hatch="///", lw=1.2)
