@@ -107,7 +107,7 @@ R4 = R + "review4/s4_squared_term_model.csv"; R3 = R + "review4/s3_top_bands.csv
 r4 = lambda: csv(R4).iloc[0]
 add("Study 4 squared term", ["-0.133"], R4, lambda: r4().b_safety_squared, -0.133, 3)
 add("Study 4 squared-term model: peak", ["6.70"], R4, lambda: r4().peak, 6.70, 2)
-add("Study 4: teams beyond the peak", ["one team of the 82"], R4, lambda: int(r4().units_above_peak), 1)
+add("Study 4: teams beyond the peak", ["one team out of 82"], R4, lambda: int(r4().units_above_peak), 1)
 add("Study 4: predicted drop from peak to top of scale", ["0.012 points"], R4, lambda: r4().predicted_drop_peak_to_max, 0.012, 3)
 add("Study 4: slope at the top, p", ["p = .72"], R4, lambda: r4().p_slope_at_max, 0.72, 2)
 add("Study 3: people above the turning point", ["29 people above"], R3, lambda: int(row(csv(R3), band="above 3.70").n), 29)
