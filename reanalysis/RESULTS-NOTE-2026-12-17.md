@@ -38,6 +38,13 @@ Our earlier simulations drew the smoothed line with R's lowess. Re-run with Stat
 - Which kinds of data could produce the published Study 1 plot: data with and without a fall at the top both can. At the default kernel width the closest shapes have no fall at the top; at twice the default, a shape with a fall above 4.5 fits best. Which fits best depends on the kernel width, which the paper does not report.
 - Shuffling the order of tied safety scores never changed the sign of the line's end, in 3,000 datasets across the five studies.
 
+**Added 18 December: the low end of the paper's line (exploratory)**
+
+- In Study 1 the paper's line is below zero at the bottom of the safety scale as well as the top. The low-end stretch covers 69 of the 474 people (scores up to 2.45) and reaches −0.28; the top-end stretch the paper reads as a fall covers 9 (scores from 4.8) and reaches −0.17.
+- Read the way the paper reads the top, that would mean the people with the least psychological safety perform better than those just above them.
+- The registered two-lines runs find no reliable fall there: below the break at 2.95 the slope is −0.08 (p = .51); above it, +0.42 (p = .0009).
+- The same low-end dip appears in Study 2 (both outcomes) and Study 3. Details: `results/low_end/NOTES.md`.
+
 **Deviations and errors we found in our own work**
 
 These are listed in full at the end of the report. In short:
