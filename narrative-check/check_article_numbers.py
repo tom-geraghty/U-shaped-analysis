@@ -93,7 +93,7 @@ add("Published lines reproduced", ["five of the six lines"], R + "lowess_check/N
 
 # --- The authors' data: the direct test
 Q = R + "q1/q1_two_lines_fall_sensitivity.csv"
-add("Two-lines runs", ["22 times"], Q, lambda: len(csv(Q)), 22)
+add("Two-lines runs", ["22 versions"], Q, lambda: len(csv(Q)), 22)
 add("Two-lines runs finding a rise then a fall", ["It never found"], Q, lambda: int((csv(Q).test_inverted_u.astype(str) == "True").sum()), 0)
 s4 = lambda: row(csv(Q), study="S4", run="no covariates")
 add("Study 4 teams", ["82 teams"], Q, lambda: int(s4().n), 82)
@@ -101,6 +101,20 @@ add("Study 4 companies", ["four companies"], Q, lambda: int(s4().clusters), 4)
 add("Study 4 teams above the break", ["20 teams"], Q, lambda: int(s4().test_n_above), 20)
 add("Study 4 second-line slope", ["-0.22"], Q, lambda: s4().test_slope2, -0.22, 2)
 add("Study 4 second-line p", ["p = .79"], Q, lambda: s4().test_p2, 0.79, 2)
+
+# --- Study 4's squared-term model and Study 3's top bands (review4)
+R4 = R + "review4/s4_squared_term_model.csv"; R3 = R + "review4/s3_top_bands.csv"
+r4 = lambda: csv(R4).iloc[0]
+add("Study 4 squared term", ["-0.133"], R4, lambda: r4().b_safety_squared, -0.133, 3)
+add("Study 4 squared-term model: peak", ["6.70"], R4, lambda: r4().peak, 6.70, 2)
+add("Study 4: teams beyond the peak", ["one team of the 82"], R4, lambda: int(r4().units_above_peak), 1)
+add("Study 4: predicted drop from peak to top of scale", ["0.012 points"], R4, lambda: r4().predicted_drop_peak_to_max, 0.012, 3)
+add("Study 4: slope at the top, p", ["p = .72"], R4, lambda: r4().p_slope_at_max, 0.72, 2)
+add("Study 3: people above the turning point", ["29 people above"], R3, lambda: int(row(csv(R3), band="above 3.70").n), 29)
+add("Study 3: their mean performance", ["4.38"], R3, lambda: row(csv(R3), band="above 3.70").mean_performance, 4.38, 2)
+add("Study 3: people in the band just below", ["45 people"], R3, lambda: int(row(csv(R3), band="3.575 to 3.70").n), 45)
+add("Study 3: their mean performance", ["4.53"], R3, lambda: row(csv(R3), band="3.575 to 3.70").mean_performance, 4.53, 2)
+add("Study 3: slope above the turning point, p (no adjustments)", ["p = .86"], Q, lambda: row(csv(Q), study="S3", run="no covariates").turn_p2, 0.86, 2)
 
 # --- The shops
 S5 = R + "s5_year/s5_linear_slopes.csv"; L1 = R + "review3/s5_leave_one_year_out.csv"
@@ -125,6 +139,9 @@ def ends():
     studies = sorted({f[:2] for f in t.figure[lo]})
     return [len(t), int((lo | hi).sum()), len(studies)]
 add("Charts, charts with a dip at an end, studies with a low-end dip", ["six of the seven charts", "three of the paper's five studies"], LE, ends, [7, 6, 3])
+
+add("Charts whose line never goes below zero at the top: nursing service, store productivity", ["two of the paper's seven charts"], LE,
+    lambda: [int(le("S2_service").top_n_below_zero), int(le("S5_productivity").top_n_below_zero)], [0, 0])
 
 # --- Accountability
 CC = R + "q2/q2_corner_counts.csv"; NM = R + "q2_no_minimum/q2_without_minimum.csv"
