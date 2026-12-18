@@ -18,3 +18,11 @@ Reading. There is no sign of a quota applied ward by ward. The even spread is ac
 comes from a hospital-wide quota or a conversion to ranks, the scale still runs out at both ends (the top fifth all
 get a 5 however far ahead they are), which flattens the relationship at both ends; but high-safety wards are not
 forced to hand out middling marks. The data cannot say which, so it stays a question for the authors.
+
+Added 18 December 2026 (exploratory). The sentence above overstates the flattening. A synthetic check
+(`newsletter-figures-stata/draw_quota.py`) gives performance a straight-line link with safety and then grades it to a
+hospital-wide quota of a fifth per grade. With a link as weak as this study's (r = 0.19; the published correlation of
+safety with in-role ratings is 0.187) the average rating at the top of the safety scale is 3.52 against 3.54 for a
+straight line, so the quota barely changes the shape. The flattening is marked only when the link is strong (r = 0.8:
+4.93 against 5.94). A quota remains a fair question about what the ratings mean, but it is not a likely cause of a dip
+at the top here.

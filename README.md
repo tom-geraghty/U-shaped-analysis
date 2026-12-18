@@ -4,9 +4,19 @@ Code, simulation results and digitised figure readings behind an exploration of:
 
 Eldor, L., Hodor, M., & Cappelli, P. (2023). The limits of psychological safety: Nonlinear relationships with performance. *Organizational Behavior and Human Decision Processes*, 177, 104255. https://doi.org/10.1016/j.obhdp.2023.104255
 
-The exploration considers that the published figures cannot at this time show whether performance actually falls at high psychological safety. This repository holds everything needed to check the two parts of that argument that rest on our own computation: the simulation and the digitised figures. None of it uses the original study data, which are not currently available at the link the paper gives. The raw data would confirm either way.
+**Where this stands (18 December 2026).** The authors deposited their data on OSF on 16 December 2026 (https://osf.io/p3r2q/). We ran our preregistered reanalysis on 17 December. In short:
 
-**Reanalysis plan.** Our plan for reanalysing the original data, if they become available, was preregistered on OSF on 1 December 2026, before we have seen any of the data: https://osf.io/hx9wj/ (doi:10.17605/OSF.IO/HX9WJ). Its first step checks that any data supplied reproduce the published results, including the dot positions saved in `digitisation/`.
+- The authors' data show no reliable fall in performance at high psychological safety. None of 22 runs of the two-lines test finds a rise followed by a fall, and in Studies 1 to 3 the fitted relationship rises towards the highest safety scores. The data at the very top are too thin to establish or rule out a small fall.
+- The data contain too few high-safety, low-accountability cases to test the accountability claim as registered (17, 12 and 18 cases against a minimum of 20).
+- Simulation: the paper's chart draws a dip at the top about as often when the data contain no fall (83.5% of datasets) as when they contain a real one (84.0%).
+
+Start with `reanalysis/RESULTS-NOTE-2026-12-17.md` for a summary, `reanalysis/results/REPORT-2026-12-17.md` for every number and the file it comes from, and `reanalysis/REVIEWER.md` for a guide to checking the work. Exploratory analyses are labelled as such throughout.
+
+**A correction to our own earlier results.** Until 17 December our simulations drew the smoothed line with R's `lowess`. The paper's lines were drawn with Stata's, which handles the edge of the data differently. We re-ran the simulations with Stata's rule on the same datasets (`simulation/results/STATA-LOWESS-RESULTS.md`). The sections below describe the original runs and keep their figures; where the two differ, the Stata figures are the ones to use, and they are given alongside.
+
+**Reanalysis plan.** Our plan for reanalysing the original data was preregistered on OSF on 1 December 2026, before the data were available: https://osf.io/hx9wj/ (doi:10.17605/OSF.IO/HX9WJ). A dated update was submitted on 17 December 2026, before any data file was opened. The authors' data files are not copied into this repository; the scripts read them from the OSF deposit.
+
+**What the repository holds.** The simulations and digitised figure readings that came first (none of which use the study data), and, in `reanalysis/`, the code and outputs of the reanalysis of the authors' data.
 
 ## The simulation (`simulation/`)
 
@@ -21,6 +31,8 @@ The exploration considers that the published figures cannot at this time show wh
 | Straight line (no fall) | 129/200 = 64.5% (58% to 71%) |
 | Rises, then flat above the mean | 177/200 = 88.5% (83% to 92%) |
 | Rises to a peak at 4.75, then falls | 157/200 = 78.5% (72% to 84%) |
+
+These are the original runs, with R's `lowess`. With Stata's rule, which the paper used, the same datasets give 167/200 = 83.5% (straight line), 156/200 = 78.0% (rises, then flat) and 168/200 = 84.0% (real fall); see `simulation/results/STATA-LOWESS-RESULTS.md`.
 
 The second and third rows come from `study1_matched_signal.R`, in which the noise is set for each curve so that all three give the same correlation between safety and performance (about .26). The first run, without that matching, is in `perrun_S1_seed101.csv` and `perrun_S1_seed102.csv` (straight line 64.5%, flattening 84.5%, fall 79.0%).
 
