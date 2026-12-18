@@ -14,7 +14,7 @@ Start with `reanalysis/RESULTS-NOTE-2026-12-17.md` for a summary, `reanalysis/re
 
 **A correction to our own earlier results.** Until 17 December our simulations drew the smoothed line with R's `lowess`. The paper's lines were drawn with Stata's, which handles the edge of the data differently. We re-ran the simulations with Stata's rule on the same datasets (`simulation/results/STATA-LOWESS-RESULTS.md`). The sections below describe the original runs and keep their figures; where the two differ, the Stata figures are the ones to use, and they are given alongside.
 
-**Reanalysis plan.** Our plan for reanalysing the original data was preregistered on OSF on 1 December 2026, before the data were available: https://osf.io/hx9wj/ (doi:10.17605/OSF.IO/HX9WJ). A dated update was submitted on 17 December 2026, before any data file was opened. The authors' data files are not copied into this repository; the scripts read them from the OSF deposit.
+**Reanalysis plan.** Our plan for reanalysing the original data was preregistered on OSF on 1 December 2026, before the data were available: https://osf.io/hx9wj/ (doi:10.17605/OSF.IO/HX9WJ). A dated update was submitted on 17 December 2026, before any data file was opened. The authors' data files are not copied into this repository; the scripts read them from a copy of the OSF deposit that you download yourself (`reanalysis/REVIEWER.md` says how).
 
 **What the repository holds.** The simulations and digitised figure readings that came first (none of which use the study data), and, in `reanalysis/`, the code and outputs of the reanalysis of the authors' data.
 
