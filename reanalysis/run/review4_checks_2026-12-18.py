@@ -30,3 +30,21 @@ s4.to_csv(OUT / "s4_squared_term_model.csv", index=False); print(s4.round(4).T.t
 t = pd.read_stata(D / "DatafileStudy3_paper.dta", convert_categoricals=False); x = t.PsychoSafety.astype(float); yy = t.Unit_Performance.astype(float)
 rows = [dict(band=lab, n=int(m.sum()), mean_performance=yy[m].mean()) for lab, m in [("3.575 to 3.70", (x >= 3.575) & (x <= 3.70)), ("above 3.70", x > 3.70)]]
 s3 = pd.DataFrame(rows); s3.to_csv(OUT / "s3_top_bands.csv", index=False); print(s3.round(3).to_string(index=False))
+
+# 3. Study 2: the three tenure measures. A nurse cannot have been in the department longer than in the hospital, or in
+#    the hospital longer than in nursing. How many records break at least one of those orderings?
+n2 = pd.read_stata(D / "DatafileStudy2_paper.dta", convert_categoricals=False)
+c2 = n2[["TenrOcc", "HospTenure", "NurTenureDep"]].dropna()
+a, b_, c_ = c2.NurTenureDep > c2.HospTenure, c2.HospTenure > c2.TenrOcc, c2.NurTenureDep > c2.TenrOcc
+ten = pd.DataFrame([dict(records=len(n2), with_all_three=len(c2), dept_over_hospital=int(a.sum()), hospital_over_occupation=int(b_.sum()),
+                         dept_over_occupation=int(c_.sum()), break_at_least_one=int((a | b_ | c_).sum()), share_of_complete=(a | b_ | c_).mean(),
+                         min_value=float(c2.min().min()), max_value=float(c2.max().max()))])
+ten.to_csv(OUT / "s2_tenure_orderings.csv", index=False); print(ten.round(3).T.to_string())
+
+# 4. How many high-safety, low-accountability cases (top third of safety, bottom third of accountability) would a
+#    bivariate normal hold, for a given correlation between the two? The count used before the data arrived.
+def corner_share(r):
+    z = stats.norm.ppf(2 / 3); return stats.multivariate_normal(mean=[0, 0], cov=[[1, -r], [-r, 1]]).cdf([-z, -z])   # P(X > z, Z < -z)
+exp = pd.DataFrame([dict(correlation=r, share=corner_share(r), n365=365 * corner_share(r), n82=82 * corner_share(r), n800=800 * corner_share(r))
+                    for r in [-0.3, -0.228, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.534, 0.6]])   # -0.228 and 0.534: published, Studies 4 and 5
+exp.to_csv(OUT / "expected_corner_by_correlation.csv", index=False); print(exp.round(3).to_string(index=False))

@@ -169,16 +169,44 @@ UM = R + "review3/s3_unit_mean_accountability.csv"
 add("Study 3 accountability result as deposited, p", [".003"], UM, lambda: row(csv(UM), accountability="as deposited").p_cr1, 0.003, 3)
 add("Study 3 accountability result with unit means, p", ["p = .088"], UM, lambda: row(csv(UM), accountability="unit mean").p_cr1, 0.088, 3)
 
-UNPINNED = [
-    "Nursing tenure: 'four in five nurses' break at least one ordering (computed in a session on 18 December; no results file yet)",
-    "Expected cases from the paper's published figures: 'roughly 26 to 50' and 'about 34'",
-    "Two-lines test in the 46-kinds search: '1 to 3.5 datasets in 100'",
-    "'four different settings' of the kernel width, and 'at twice the default, a kind with a real dip above 4.5 fits best'",
-    "'all seven of the paper's charts' reproduced",
-    "Shops: '2016 ... scores dropped sharply ... service scores went up' (yearly means are in review3/s5_yearly_means.csv; add a check)",
-    "Nursing ratings 'spread almost perfectly evenly across the categories'",
-    "Study 3 accountability 'varies between people in every unit with more than one person'",
-]
+# --- Statements pinned on 18 December (previously listed as unpinned)
+TO = R + "review4/s2_tenure_orderings.csv"; EC = R + "review4/expected_corner_by_correlation.csv"
+add("Nurses breaking at least one tenure ordering", [], TO, lambda: int(csv(TO).iloc[0].break_at_least_one), 239)
+add("...as a share of nurses with all three values", ["four in five"], TO, lambda: csv(TO).iloc[0].share_of_complete, 0.80, 2)
+ec = lambda r, col: float(csv(EC)[(csv(EC).correlation - r).abs() < 1e-9][col].iloc[0])
+add("Expected cases, Study 3, low end of range (correlation +0.3)", ["roughly 26 to 50"], EC, lambda: ec(0.3, "n365"), 26, 0)
+add("Expected cases, Study 3, high end of range (correlation -0.2)", [], EC, lambda: ec(-0.2, "n365"), 50, 0)
+add("Expected cases, Study 5 (published correlation 0.534)", ["about 34"], EC, lambda: ec(0.534, "n800"), 34, 0)
+import glob
+def tl_dip():
+    t = pd.concat([csv(f) for f in sorted(glob.glob("figure1-search/results/stageA_tests_*.csv"))])
+    t["inv"] = (t.tl_b1 > 0) & (t.tl_p1 < .05) & (t.tl_b2 < 0) & (t.tl_p2 < .05)
+    g = 100 * t[t.fall].groupby("id").inv.mean(); return [round(float(g.min()), 1), round(float(g.max()), 1)]
+add("Two-lines test finding a built-in dip, % of datasets, lowest and highest kind", ["1 to 3.5 datasets in 100"], "figure1-search/results/stageA_tests_*.csv", tl_dip, [1.0, 3.5])
+SB = "figure1-search/results-stata/stageB/summary.txt"
+def widths():
+    blocks = re.split(r"==== kernel width (\d+):.*?====", txt(SB))[1:]; out = {}
+    for w, body in zip(blocks[0::2], blocks[1::2]): out[int(w)] = re.findall(r"fall:(yes|no)\s+farther", body)
+    return out
+add("Kernel settings tried", ["four different settings"], SB, lambda: sorted(widths()), [1, 2, 4, 8])
+add("Default setting: the four closest kinds have no dip", ["the four closest kinds of data have no dip"], SB, lambda: widths()[2][:4], ["no"] * 4)
+add("Twice the default: the closest kind has a real dip", ["a kind with a real dip above 4.5 fits best"], SB, lambda: widths()[4][0], "yes")
+S0 = R + "step0/NOTES.md"
+dots = lambda: [float(x) for x in re.findall(r"^\| \d[ab]? \(Study.*\| ([\d.]+)% \|$", txt(S0), re.M)]
+add("Published charts whose dots were reproduced", ["all seven of the paper's charts"], S0, lambda: len(dots()), 7)
+add("Lowest share of a chart's dots matched, %", [], S0, lambda: min(dots()), 88.5, 1)
+YM = R + "review3/s5_yearly_means.csv"
+def y16():
+    y = csv(YM).set_index("year"); return [bool(y.safety[16] < y.safety[15]), bool(y.accountability[16] < y.accountability[15]), bool(y.service[16] > y.service[15])]
+add("Shops 2016: safety down, accountability down, service up", ["In 2016, safety and accountability scores dropped sharply"], YM, y16, [True, True, True])
+SC = R + "measures/measures_study2_categories.csv"
+def even():
+    c = csv(SC); c = c[(c.variable == "service") & c.category.notna()]; return [round(float(c.share.min()), 2), round(float(c.share.max()), 2)]
+add("Nursing service ratings: smallest and largest category share", ["spread almost perfectly evenly"], SC, even, [0.25, 0.26])
+CW = R + "measures/measures_constant_within_unit.csv"
+add("Study 3 accountability: units of 2+ where it is constant", ["in every unit with more than one person"], CW, lambda: int(row(csv(CW), study="S3", variable="accountability").groups_constant), 0)
+
+UNPINNED = []
 
 def same(v, e, dp):
     if dp is None: return v == e
